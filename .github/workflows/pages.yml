@@ -31,7 +31,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          cp -r index.html css js fonts webfonts static _site/
+          cp -r index.html css js i18n fonts webfonts static _site/
           touch _site/.nojekyll
 
       - name: Upload artifact
