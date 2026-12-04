@@ -11,8 +11,7 @@ window.ECO_DATA = {
         { src: 'static/images/ekomekan/4.jpg', cap: 'gal.solar' },
         { src: 'static/images/bioreaktor/2.png', cap: 'gal.bioreactor' },
         { src: 'static/images/akvaponika/12.jpg', cap: 'gal.aqPlants' },
-        { src: 'static/images/ekomekan/3.jpg', cap: 'gal.area' },
-        { src: 'static/images/tedbirler/2024-11-14-4.jpg', cap: 'gal.opening' }
+        { src: 'static/images/ekomekan/3.jpg', cap: 'gal.area' }
     ],
 
     ekomekanGallery: [
@@ -63,17 +62,5 @@ window.ECO_DATA = {
             id: 'buxus', latin: 'Buxus hyrcanus',
             images: ['static/images/bitkiler/buxus-2.jpg', 'static/images/bitkiler/buxus-1.jpg']
         }
-    ],
-
-    // Tədbirlər (mətnlər: i18n → events.<date>). Tarix etiketi dilə görə avtomatik formatlanır.
-    events: [
-        { date: '2024-11-14', images: ['2024-11-14-4.jpg', '2024-11-14-1.jpg', '2024-11-14-2.jpg', '2024-11-14-3.jpg'] },
-        { date: '2024-11-19', images: ['2024-11-19-1.jpg', '2024-11-19-2.jpg'] },
-        { date: '2024-12-05', images: ['2024-12-05.jpg'] },
-        { date: '2025-09-25', images: ['2025-09-25.jpg'] },
-        { date: '2025-09-29', images: ['2025-09-29-1.jpg', '2025-09-29-2.jpg'] },
-        { date: '2025-12-18', images: ['2025-12-18.jpg'] },
-        { date: '2026-04-24', images: ['2026-04-24.jpg'] },
-        { date: '2026-06-23', images: ['2026-06-23.jpg'] }
     ]
 };

@@ -34,7 +34,7 @@
     const I18N = {
         lang: readStored(),
 
-        /** Cari dilin tam lüğəti (cycle, plants, events və s.) */
+        /** Cari dilin tam lüğəti (cycle, plants və s.) */
         data() {
             return dicts[this.lang] || dicts[DEFAULT_LANG] || {};
         },

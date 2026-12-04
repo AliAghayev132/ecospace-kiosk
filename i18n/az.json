@@ -18,8 +18,6 @@
     "nav.monitorinq.sub": "Hava şəraiti və hava keyfiyyəti",
     "nav.bitkiler": "Bitki örtüyü",
     "nav.bitkiler.sub": "Nadir və endemik bitkilər",
-    "nav.tedbirler": "Tədbirlər",
-    "nav.tedbirler.sub": "Səfərlər və mərasimlər",
 
     "hero.kicker": "BDU kampusu",
     "hero.title": "Təbiət, elm və texnologiya bir məkanda",
@@ -44,7 +42,6 @@
     "gal.bioreactor": "Mikroyosun bioreaktoru",
     "gal.bioreactorSite": "Bioreaktor Ekoməkanın ərazisində",
     "gal.aqPlants": "Akvaponik sistemdə yetişən bitkilər",
-    "gal.opening": "Açılış mərasimi · 14 noyabr 2024",
     "gal.aquaponics": "Akvaponika",
 
     "eko.eyebrow": "Layihə haqqında",
@@ -137,10 +134,7 @@
     "plants.sign": "məlumat lövhəsi",
     "plants.donor.label": "Təqdim edən",
     "plants.donor.name": "Azərbaycan Respublikası Ekologiya və Təbii Sərvətlər Nazirliyi",
-    "plants.note": "Bütün bitkilər 7 noyabr 2024-cü il tarixində əkilib.",
-
-    "ev.eyebrow": "Səfərlər və mərasimlər",
-    "ev.all": "Hamısı"
+    "plants.note": "Bütün bitkilər 7 noyabr 2024-cü il tarixində əkilib."
   },
 
   "cycle": {
@@ -206,41 +200,6 @@
       "type": "Həmişəyaşıl, sıx budaqlanan kol və ya kiçik ağac",
       "rangeLabel": "Floristik əlaqə",
       "range": "Hirkan regionu ilə əlaqələndirilən şümşad forması"
-    }
-  },
-
-  "events": {
-    "2024-11-14": {
-      "title": "Ekoməkanın açılış mərasimi",
-      "text": "Eko-məkanda təşkil olunan açılış mərasimində Milli Məclis sədrinin müavinləri Ziyafət Əsgərov və Musa Qasımlı, MM-in komitə sədrləri Anar İsgəndərov, Arzu Nağıyev, Sadiq Qurbanov və Şahin İsmayılov, MM-in komitə sədrlərinin müavinləri Fariz İsmayılzadə və Jalə Əliyeva, kənd təsərrüfatı nazirinin müavini Elçin Zeynalov, AMEA-nın prezidenti akademik İsa Həbibbəyli və vitse-prezidenti akademik İradə Hüseynova, Yasamal Rayon İcra Hakimiyyətinin başçısı Elşad Həsənov, YAP Yasamal rayon təşkilatının sədri Bəxtiyar Nəbiyev, Serbiya, Cənubi Koreya, Nigeriya, İraq və digər ölkələrdən COP29 konfransında iştirak edən qonaqlar, \"LU-MUN Holding\", \"Bayramli Group\", \"Azecolab\" şirkətlərinin rəhbər və əməkdaşları, eləcə də müxtəlif qurumların, elmi-tədqiqat müəssisələrinin nümayəndələri, BDU-nun professor-müəllim heyəti, tələbələri və KİV təmsilçiləri iştirak ediblər."
-    },
-    "2024-11-19": {
-      "title": "QS nümayəndələrinin səfəri",
-      "text": "\"QS Quacquarelli Symonds\" agentliyinin nümayəndələri Ben Sovter, Leigh Kamolins və Sergey Xristoliubov BDU-nun \"Eko məkan\" ərazisini ziyarət edərkən."
-    },
-    "2024-12-05": {
-      "title": "İzmir Yüksək Texnologiyalar İnstitutunun rektoru",
-      "text": "Bakı Dövlət Universitetinin (BDU) rektoru Elçin Babayev və Türkiyənin İzmir Yüksək Texnologiyalar İnstitutunun rektoru Yusuf Baran BDU-nun \"Eko məkan\" ərazisində."
-    },
-    "2025-09-25": {
-      "title": "Macarıstan nümayəndə heyəti",
-      "text": "Macarıstanın mədəniyyət və innovasiya naziri Balaj Hankonun rəhbərlik etdiyi nümayəndə heyəti Bakı Dövlət Universitetinin (BDU) \"Eko məkan\" ərazisini ziyarət edərkən."
-    },
-    "2025-09-29": {
-      "title": "Çin Xalq Respublikası nümayəndə heyəti",
-      "text": "Çin Xalq Respublikasının təhsil nazirinin müavini Du Jianfengin rəhbərlik etdiyi nümayəndə heyəti Bakı Dövlət Universitetinin (BDU) \"Eko məkan\" ərazisini ziyarət edərkən."
-    },
-    "2025-12-18": {
-      "title": "\"Aqro məktəb\" layihəsi",
-      "text": "\"Aqro məktəb\" layihəsi çərçivəsində \"Azərbaycan Uşaqları\" İB-nin Uşaq Sığınacağı Reinteqrasiya Mərkəzindən olan uşaqlar BDU-nun \"Eko məkan\"ında keçirilən ekskursiya və aqro-təlimdə."
-    },
-    "2026-04-24": {
-      "title": "Rumıniya nümayəndə heyəti",
-      "text": "Rumıniya Respublikasının Azərbaycandakı fövqəladə və səlahiyyətli səfiri Vasile Soare və \"Petre Andrei\" Universitetinin rektoru Sorin Bokançanın rəhbərlik etdiyi nümayəndə heyəti Bakı Dövlət Universitetinin (BDU) \"Eko məkan\" ərazisini ziyarət edərkən."
-    },
-    "2026-06-23": {
-      "title": "Məhkəmə Ekspertizası Mərkəzi ilə memorandum",
-      "text": "Bakı Dövlət Universiteti (BDU) ilə Ədliyyə Nazirliyinin Məhkəmə Ekspertizası Mərkəzi arasında əməkdaşlıq memorandumunun imzalanması mərasimi çərçivəsində Mərkəzin rəisi Elşən Əlbəndov BDU-nun \"Eko məkan\"ında."
     }
   }
 }

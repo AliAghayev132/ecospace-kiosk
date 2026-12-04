@@ -17,8 +17,7 @@ window.app = window.app || {
         { id: 'akvaponika', icon: 'fa-fish' },
         { id: 'bioreaktor', icon: 'fa-flask' },
         { id: 'monitorinq', icon: 'fa-tower-broadcast', shortKey: 'nav.monitorinq.short' },
-        { id: 'bitkiler', icon: 'fa-seedling' },
-        { id: 'tedbirler', icon: 'fa-calendar-days' }
+        { id: 'bitkiler', icon: 'fa-seedling' }
     ];
     window.ECO_SECTIONS = SECTIONS;
 

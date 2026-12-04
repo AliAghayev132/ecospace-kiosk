@@ -1,5 +1,5 @@
 /* ====================================
-   Ekoməkan Kiosk - Dinamik bölmələr (akvaponika dövranı, bitkilər, tədbirlər)
+   Ekoməkan Kiosk - Dinamik bölmələr (akvaponika dövranı, bitkilər)
    Struktur: js/data.js · Mətnlər: i18n/*.json · Dil dəyişəndə yenidən qurulur.
    ==================================== */
 
@@ -122,72 +122,14 @@
         });
     }
 
-    // ---------------- Tədbirlər ----------------
-    let selectedYear = '';
-
-    function eventText(ev) {
-        return (I.data().events || {})[ev.date] || { title: ev.date, text: '' };
-    }
-
-    function buildEvents() {
-        const tl = document.getElementById('timeline');
-        const filter = document.getElementById('yearFilter');
-        if (!tl) return;
-        const events = D.events.slice().sort((a, b) => a.date.localeCompare(b.date));
-        const years = [...new Set(events.map(e => e.date.slice(0, 4)))];
-
-        filter.innerHTML = [['', t('ev.all')], ...years.map(y => [y, y])].map(([val, label]) =>
-            `<button class="year-btn${val === selectedYear ? ' active' : ''}" data-year="${val}">${label}</button>`).join('');
-
-        let lastYear = null;
-        tl.innerHTML = events.map((ev, i) => {
-            const y = ev.date.slice(0, 4);
-            const x = eventText(ev);
-            const yearMark = y !== lastYear ? `<div class="tl-year" data-year="${y}"><span>${y}</span></div>` : '';
-            lastYear = y;
-            const imgs = ev.images.map(f => 'static/images/tedbirler/' + f);
-            const more = imgs.length > 1 ? `<span class="tl-more"><i class="fas fa-images"></i> ${imgs.length}</span>` : '';
-            return `${yearMark}
-                <article class="tl-item" data-year="${y}">
-                    <span class="tl-dot"></span>
-                    <button class="tl-photo" data-i="${i}">
-                        <img src="${imgs[0]}" alt="${x.title}" loading="lazy">${more}
-                    </button>
-                    <div class="tl-body">
-                        <span class="tl-date"><i class="fas fa-calendar-day"></i> ${I.formatISODate(ev.date)}</span>
-                        <h3>${x.title}</h3>
-                        <p>${x.text}</p>
-                    </div>
-                </article>`;
-        }).join('');
-
-        tl.querySelectorAll('.tl-photo').forEach(b => b.addEventListener('click', () => {
-            const ev = events[+b.dataset.i];
-            const caption = `${I.formatISODate(ev.date)} · ${eventText(ev).title}`;
-            window.ecoLightbox.open(ev.images.map(f => ({ src: 'static/images/tedbirler/' + f, caption })), 0);
-        }));
-
-        const applyFilter = () => tl.querySelectorAll('[data-year]').forEach(el => {
-            el.style.display = !selectedYear || el.dataset.year === selectedYear ? '' : 'none';
-        });
-        filter.querySelectorAll('.year-btn').forEach(btn => btn.addEventListener('click', () => {
-            selectedYear = btn.dataset.year;
-            filter.querySelectorAll('.year-btn').forEach(b => b.classList.toggle('active', b === btn));
-            applyFilter();
-        }));
-        applyFilter();
-    }
-
     function init() {
         buildCycle();
         buildPlants();
-        buildEvents();
 
         document.addEventListener('eco:langchange', () => {
             renderCycleText();
             selectStep(cycle.active);
             buildPlants();
-            buildEvents();
         });
     }
 

@@ -4,7 +4,7 @@ BDU "Eko Məkan" monitoru üçün toxunma ekranlı informasiya kiosku (AZ / EN).
 Arxitektura `bdu-kiosk` layihəsi ilə eynidir: framework yoxdur, saf HTML/CSS/JS, hər şey oflayn işləyir.
 
 ## Bölmələr
-Ekoməkan · Akvaponika · Bioreaktor · Monitorinq sistemləri · Bitki örtüyü · Tədbirlər
+Ekoməkan · Akvaponika · Bioreaktor · Monitorinq sistemləri · Bitki örtüyü
 
 ## İşə salmaq
 - Onlayn: https://aliaghayev132.github.io/ecospace-kiosk/ (`main`-ə hər push-da GitHub Actions avtomatik yayımlayır)
@@ -15,11 +15,7 @@ Ekoməkan · Akvaponika · Bioreaktor · Monitorinq sistemləri · Bitki örtüy
 
 ## Məzmunu dəyişmək
 - **Mətnlər (hər iki dil):** `i18n/az.json` və `i18n/en.json`. Hər iki faylda açarlar eyni olmalıdır.
-- **Şəkillər, bitki/tədbir siyahısı:** `js/data.js`.
-- Yeni tədbir: şəkli `static/images/tedbirler/` qovluğuna qoyun, `js/data.js` → `events` siyahısına
-  `{ date: 'YYYY-MM-DD', images: [...] }` əlavə edin, sonra hər iki JSON-da `events` altına
-  həmin tarixlə `title` və `text` yazın. Tarix etiketi dilə görə avtomatik formatlanır
-  (`14 noyabr 2024-cü il` / `14 November 2024`).
+- **Şəkillər, bitki siyahısı:** `js/data.js`.
 
 ## Kiosk davranışı
 - AZ / EN keçidi header-dədir; seçim `localStorage`-də saxlanılır
