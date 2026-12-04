@@ -1,108 +1,134 @@
 /* ====================================
-   Ekoməkan Kiosk - data.js-dən dinamik bölmələrin qurulması
-   (akvaponika dövranı, bitkilər, tədbirlər, tərəfdaşlar)
+   Ekoməkan Kiosk - Dinamik bölmələr (akvaponika dövranı, bitkilər, tədbirlər)
+   Struktur: js/data.js · Mətnlər: i18n/*.json · Dil dəyişəndə yenidən qurulur.
    ==================================== */
 
 (function () {
     'use strict';
     const D = window.ECO_DATA;
+    const I = window.I18N;
+    const t = k => I.t(k);
 
     // ---------------- Akvaponika dövranı ----------------
+    const cycle = { active: 0, timer: null, nodes: [] };
+
     function buildCycle() {
         const root = document.getElementById('aquaCycle');
-        const detail = document.getElementById('cycleDetail');
         if (!root) return;
 
         // Ellips üzərində mövqelər (viewBox 1000x560, mərkəz 500x280, rx 380, ry 210)
         const angles = [180, 252, 324, 36, 108];
-        const steps = D.aquaCycle;
-        steps.forEach((s, i) => {
+        D.aquaCycle.forEach((s, i) => {
             const a = angles[i] * Math.PI / 180;
-            const x = (500 + 380 * Math.cos(a)) / 10;
-            const y = (280 + 210 * Math.sin(a)) / 5.6;
             const b = document.createElement('button');
             b.className = 'cycle-node node-' + s.id;
-            b.style.left = x + '%';
-            b.style.top = y + '%';
+            b.style.left = (500 + 380 * Math.cos(a)) / 10 + '%';
+            b.style.top = (280 + 210 * Math.sin(a)) / 5.6 + '%';
             b.dataset.i = i;
-            b.innerHTML = `<span class="node-num">${i + 1}</span><i class="fas ${s.icon}"></i><b>${s.title}</b><small>${s.short}</small>`;
             root.appendChild(b);
+            b.addEventListener('click', () => { selectStep(i); autoCycle(); });
         });
+        cycle.nodes = [...root.querySelectorAll('.cycle-node')];
+        renderCycleText();
 
-        const nodes = root.querySelectorAll('.cycle-node');
-        let active = 0, timer = null;
-
-        function select(i) {
-            active = i;
-            nodes.forEach((n, k) => n.classList.toggle('active', k === i));
-            const s = steps[i];
-            const next = steps[(i + 1) % steps.length];
-            detail.innerHTML = `
-                <div class="cd-step">Mərhələ ${i + 1} / ${steps.length}</div>
-                <div class="cd-icon"><i class="fas ${s.icon}"></i></div>
-                <h4>${s.title}</h4>
-                <p class="cd-short">${s.short}</p>
-                <p>${s.text}</p>
-                <div class="cd-next"><i class="fas fa-arrow-right"></i> Növbəti: <b>${next.title}</b></div>`;
-            detail.classList.remove('cd-in');
-            void detail.offsetWidth;
-            detail.classList.add('cd-in');
-        }
-        function auto() {
-            clearInterval(timer);
-            timer = setInterval(() => {
-                if (app.currentPage === 'akvaponika-page') select((active + 1) % steps.length);
-            }, 5000);
-        }
-        nodes.forEach(n => n.addEventListener('click', () => { select(+n.dataset.i); auto(); }));
         document.addEventListener('eco:pagechange', e => {
-            if (e.detail.pageId === 'akvaponika-page') { select(0); auto(); }
+            if (e.detail.pageId === 'akvaponika-page') { selectStep(0); autoCycle(); }
         });
-        select(0);
-        auto();
+        selectStep(0);
+        autoCycle();
+    }
+
+    function stepText(i) {
+        const id = D.aquaCycle[i].id;
+        return (I.data().cycle || {})[id] || { title: id, short: '', text: '' };
+    }
+
+    function renderCycleText() {
+        cycle.nodes.forEach((n, i) => {
+            const s = stepText(i);
+            n.innerHTML = `<span class="node-num">${i + 1}</span><i class="fas ${D.aquaCycle[i].icon}"></i><b>${s.title}</b><small>${s.short}</small>`;
+        });
+    }
+
+    function selectStep(i) {
+        const detail = document.getElementById('cycleDetail');
+        const total = D.aquaCycle.length;
+        cycle.active = i;
+        cycle.nodes.forEach((n, k) => n.classList.toggle('active', k === i));
+        const s = stepText(i);
+        const next = stepText((i + 1) % total);
+        detail.innerHTML = `
+            <div class="cd-step">${t('aq.cycle.step')} ${i + 1} / ${total}</div>
+            <div class="cd-icon"><i class="fas ${D.aquaCycle[i].icon}"></i></div>
+            <h4>${s.title}</h4>
+            <p class="cd-short">${s.short}</p>
+            <p>${s.text}</p>
+            <div class="cd-next"><i class="fas fa-arrow-right"></i> ${t('aq.cycle.next')}: <b>${next.title}</b></div>`;
+        detail.classList.remove('cd-in');
+        void detail.offsetWidth;
+        detail.classList.add('cd-in');
+    }
+
+    function autoCycle() {
+        clearInterval(cycle.timer);
+        cycle.timer = setInterval(() => {
+            if (app.currentPage === 'akvaponika-page') selectStep((cycle.active + 1) % D.aquaCycle.length);
+        }, 5000);
     }
 
     // ---------------- Bitkilər ----------------
+    function plantText(p) {
+        return (I.data().plants || {})[p.id] || { name: p.id, family: '', type: '', rangeLabel: '', range: '' };
+    }
+
     function buildPlants() {
         const grid = document.getElementById('plantGrid');
         if (!grid) return;
-        grid.innerHTML = D.plants.map((p, i) => `
+        grid.innerHTML = D.plants.map((p, i) => {
+            const x = plantText(p);
+            return `
             <article class="plant-card" data-i="${i}">
                 <div class="plant-photo">
-                    <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
-                    <img class="plant-photo-alt" src="${p.images[1]}" alt="${p.name} — lövhə" loading="lazy">
-                    <span class="plant-family">${p.family.split(' — ')[0]}</span>
+                    <img src="${p.images[0]}" alt="${x.name}" loading="lazy">
+                    <img class="plant-photo-alt" src="${p.images[1]}" alt="${x.name} — ${t('plants.sign')}" loading="lazy">
+                    <span class="plant-family">${x.family.split(' — ')[0]}</span>
                 </div>
                 <div class="plant-body">
-                    <h3>${p.name}</h3>
+                    <h3>${x.name}</h3>
                     <p class="latin">${p.latin}</p>
                     <dl>
-                        <div><dt><i class="fas fa-sitemap"></i> Fəsilə</dt><dd>${p.family}</dd></div>
-                        <div><dt><i class="fas fa-tree"></i> Bitki tipi</dt><dd>${p.type}</dd></div>
-                        <div><dt><i class="fas fa-earth-asia"></i> ${p.rangeLabel}</dt><dd>${p.range}</dd></div>
+                        <div><dt><i class="fas fa-sitemap"></i> ${t('plants.family')}</dt><dd>${x.family}</dd></div>
+                        <div><dt><i class="fas fa-tree"></i> ${t('plants.type')}</dt><dd>${x.type}</dd></div>
+                        <div><dt><i class="fas fa-earth-asia"></i> ${x.rangeLabel}</dt><dd>${x.range}</dd></div>
                     </dl>
-                    <div class="plant-foot"><i class="fas fa-calendar-check"></i> Əkilmə tarixi: ${D.plantsDate}</div>
                 </div>
-            </article>`).join('') + `
+            </article>`;
+        }).join('') + `
             <article class="plant-card plant-donor">
                 <i class="fas fa-landmark"></i>
-                <span>Təqdim edən</span>
-                <b>${D.plantsDonor}</b>
-                <span class="muted">Bütün bitkilər ${D.plantsDate} tarixində əkilib</span>
+                <span>${t('plants.donor.label')}</span>
+                <b>${t('plants.donor.name')}</b>
             </article>`;
 
         grid.querySelectorAll('.plant-card[data-i]').forEach(card => {
             card.addEventListener('click', () => {
                 const p = D.plants[+card.dataset.i];
+                const x = plantText(p);
                 window.ecoLightbox.open([
-                    { src: p.images[0], caption: `${p.name} (${p.latin})` },
-                    { src: p.images[1], caption: `${p.name} — məlumat lövhəsi` }
+                    { src: p.images[0], caption: `${x.name} (${p.latin})` },
+                    { src: p.images[1], caption: `${x.name} — ${t('plants.sign')}` }
                 ], 0);
             });
         });
     }
 
     // ---------------- Tədbirlər ----------------
+    let selectedYear = '';
+
+    function eventText(ev) {
+        return (I.data().events || {})[ev.date] || { title: ev.date, text: '' };
+    }
+
     function buildEvents() {
         const tl = document.getElementById('timeline');
         const filter = document.getElementById('yearFilter');
@@ -110,12 +136,13 @@
         const events = D.events.slice().sort((a, b) => a.date.localeCompare(b.date));
         const years = [...new Set(events.map(e => e.date.slice(0, 4)))];
 
-        filter.innerHTML = ['Hamısı', ...years].map((y, i) =>
-            `<button class="year-btn${i === 0 ? ' active' : ''}" data-year="${i === 0 ? '' : y}">${y}</button>`).join('');
+        filter.innerHTML = [['', t('ev.all')], ...years.map(y => [y, y])].map(([val, label]) =>
+            `<button class="year-btn${val === selectedYear ? ' active' : ''}" data-year="${val}">${label}</button>`).join('');
 
         let lastYear = null;
         tl.innerHTML = events.map((ev, i) => {
             const y = ev.date.slice(0, 4);
+            const x = eventText(ev);
             const yearMark = y !== lastYear ? `<div class="tl-year" data-year="${y}"><span>${y}</span></div>` : '';
             lastYear = y;
             const imgs = ev.images.map(f => 'static/images/tedbirler/' + f);
@@ -124,54 +151,45 @@
                 <article class="tl-item" data-year="${y}">
                     <span class="tl-dot"></span>
                     <button class="tl-photo" data-i="${i}">
-                        <img src="${imgs[0]}" alt="${ev.title}" loading="lazy">${more}
+                        <img src="${imgs[0]}" alt="${x.title}" loading="lazy">${more}
                     </button>
                     <div class="tl-body">
-                        <span class="tl-date"><i class="fas fa-calendar-day"></i> ${ev.label}</span>
-                        <h3>${ev.title}</h3>
-                        <p>${ev.text}</p>
+                        <span class="tl-date"><i class="fas fa-calendar-day"></i> ${I.formatISODate(ev.date)}</span>
+                        <h3>${x.title}</h3>
+                        <p>${x.text}</p>
                     </div>
                 </article>`;
         }).join('');
 
         tl.querySelectorAll('.tl-photo').forEach(b => b.addEventListener('click', () => {
             const ev = events[+b.dataset.i];
-            window.ecoLightbox.open(ev.images.map(f => ({
-                src: 'static/images/tedbirler/' + f, caption: `${ev.label} · ${ev.title}`
-            })), 0);
+            const caption = `${I.formatISODate(ev.date)} · ${eventText(ev).title}`;
+            window.ecoLightbox.open(ev.images.map(f => ({ src: 'static/images/tedbirler/' + f, caption })), 0);
         }));
 
+        const applyFilter = () => tl.querySelectorAll('[data-year]').forEach(el => {
+            el.style.display = !selectedYear || el.dataset.year === selectedYear ? '' : 'none';
+        });
         filter.querySelectorAll('.year-btn').forEach(btn => btn.addEventListener('click', () => {
+            selectedYear = btn.dataset.year;
             filter.querySelectorAll('.year-btn').forEach(b => b.classList.toggle('active', b === btn));
-            const y = btn.dataset.year;
-            tl.querySelectorAll('[data-year]').forEach(el => {
-                el.style.display = !y || el.dataset.year === y ? '' : 'none';
-            });
+            applyFilter();
         }));
-    }
-
-    // ---------------- Tərəfdaşlar ----------------
-    function buildPartners() {
-        const grid = document.getElementById('partnerGrid');
-        if (!grid) return;
-        grid.innerHTML = D.partners.map(p => `
-            <article class="partner-card">
-                <div class="partner-mark"><i class="fas ${p.icon}"></i></div>
-                <h3>${p.name}</h3>
-                <p>${p.text}</p>
-            </article>`).join('');
+        applyFilter();
     }
 
     function init() {
         buildCycle();
         buildPlants();
         buildEvents();
-        buildPartners();
+
+        document.addEventListener('eco:langchange', () => {
+            renderCycleText();
+            selectStep(cycle.active);
+            buildPlants();
+            buildEvents();
+        });
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    I.ready.then(init);
 })();

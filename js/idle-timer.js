@@ -1,6 +1,7 @@
 /* ====================================
    Ekoməkan Kiosk - Hərəkətsizlik taymeri
-   2 dəqiqə toxunulmadıqda lightbox bağlanır və ana səhifəyə qayıdılır.
+   2 dəqiqə toxunulmadıqda lightbox bağlanır, ana səhifəyə və
+   Azərbaycan dilinə qayıdılır.
    ==================================== */
 
 (function () {
@@ -13,6 +14,7 @@
         if (typeof window.showPage === 'function' && app.currentPage !== 'main-page') {
             window.showPage('main-page');
         }
+        if (window.I18N && window.I18N.lang !== 'az') window.I18N.setLang('az');
     }
 
     function resetTimer() {

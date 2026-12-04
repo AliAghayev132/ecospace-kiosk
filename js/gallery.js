@@ -6,6 +6,10 @@
 (function () {
     'use strict';
 
+    const t = k => window.I18N.t(k);
+    // { src, cap } → { src, caption } (alt yazı cari dildə)
+    const resolve = list => list.map(it => ({ src: it.src, caption: it.caption || (it.cap ? t(it.cap) : '') }));
+
     // Sadə swipe detektoru
     function onSwipe(el, cb) {
         let x0 = null, y0 = null;
@@ -41,7 +45,7 @@
             el.classList.toggle('single', items.length < 2);
         }
         function open(list, start) {
-            items = list; index = start || 0;
+            items = resolve(list); index = start || 0;
             render();
             el.classList.add('open');
             el.setAttribute('aria-hidden', 'false');
@@ -71,20 +75,20 @@
     })();
     window.ecoLightbox = lightbox;
 
-    // Tək şəkil üçün: data-lightbox-src atributu olan istənilən element
+    // Tək şəkil üçün: data-lightbox-src (+ data-cap = i18n açarı) olan istənilən element
     document.addEventListener('click', e => {
-        const t = e.target.closest('[data-lightbox-src]');
-        if (t) lightbox.open([{ src: t.dataset.lightboxSrc, caption: t.dataset.caption || '' }], 0);
+        const el = e.target.closest('[data-lightbox-src]');
+        if (el) lightbox.open([{ src: el.dataset.lightboxSrc, caption: el.dataset.caption, cap: el.dataset.cap || '' }], 0);
     });
 
     // ---------------- Karusel (əsas şəkil + miniatürlər) ----------------
     function buildCarousel(root, items) {
         root.innerHTML = `
             <div class="carousel-stage">
-                ${items.map((it, i) => `<img class="carousel-slide${i === 0 ? ' active' : ''}" src="${it.src}" alt="${it.caption || ''}" loading="lazy">`).join('')}
-                <button class="carousel-btn prev" aria-label="Əvvəlki"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-btn next" aria-label="Növbəti"><i class="fas fa-chevron-right"></i></button>
-                <button class="carousel-zoom" aria-label="Böyüt"><i class="fas fa-expand"></i></button>
+                ${items.map((it, i) => `<img class="carousel-slide${i === 0 ? ' active' : ''}" src="${it.src}" alt="" loading="lazy">`).join('')}
+                <button class="carousel-btn prev" data-i18n-attr="aria-label:common.prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" data-i18n-attr="aria-label:common.next"><i class="fas fa-chevron-right"></i></button>
+                <button class="carousel-zoom" data-i18n-attr="aria-label:common.zoom"><i class="fas fa-expand"></i></button>
                 <span class="carousel-count"></span>
             </div>
             <div class="carousel-thumbs">
@@ -99,7 +103,7 @@
         function go(i) {
             index = (i + items.length) % items.length;
             slides.forEach((s, k) => s.classList.toggle('active', k === index));
-            thumbs.forEach((t, k) => t.classList.toggle('active', k === index));
+            thumbs.forEach((th, k) => th.classList.toggle('active', k === index));
             counter.textContent = `${index + 1} / ${items.length}`;
             const th = thumbs[index];
             const strip = th.parentElement;
@@ -118,7 +122,7 @@
         root.querySelector('.carousel-stage').addEventListener('click', e => {
             if (e.target.classList.contains('carousel-slide')) lightbox.open(items, index);
         });
-        thumbs.forEach(t => t.addEventListener('click', () => { go(+t.dataset.i); restart(); }));
+        thumbs.forEach(th => th.addEventListener('click', () => { go(+th.dataset.i); restart(); }));
         onSwipe(root.querySelector('.carousel-stage'), d => { go(index + d); restart(); });
 
         go(0);
@@ -129,7 +133,7 @@
     function buildGrid(root, items) {
         root.innerHTML = items.map((it, i) => `
             <button class="grid-photo" data-i="${i}">
-                <img src="${it.src}" alt="${it.caption || ''}" loading="lazy">
+                <img src="${it.src}" alt="" loading="lazy">
                 <span class="zoom-hint"><i class="fas fa-expand"></i></span>
             </button>`).join('');
         root.querySelectorAll('.grid-photo').forEach(b =>
@@ -153,10 +157,11 @@
             i = (n + slides.length) % slides.length;
             els.forEach((e, k) => e.classList.toggle('active', k === i));
             dots.forEach((d, k) => d.classList.toggle('active', k === i));
-            caption.textContent = slides[i].caption;
+            caption.textContent = t(slides[i].cap);
         }
         show(0);
         setInterval(() => { if (app.currentPage === 'main-page') show(i + 1); }, 6000);
+        document.addEventListener('eco:langchange', () => { caption.textContent = t(slides[i].cap); });
     }
 
     function init() {
@@ -169,13 +174,9 @@
             if (items) buildGrid(el, items);
         });
         buildHero();
+        window.I18N.apply();
     }
 
     window.ecoGallery = { buildCarousel, buildGrid };
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    window.I18N.ready.then(init);
 })();

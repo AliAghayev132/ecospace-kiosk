@@ -1,0 +1,246 @@
+{
+  "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+
+  "ui": {
+    "meta.title": "Eco Space (Ekoməkan) - Baku State University",
+    "brand.sub": "Baku State University",
+    "cop.badge": "COP29 · Baku, Azerbaijan · 2024",
+    "lang.switch": "Language",
+
+    "nav.ekomekan": "Eco Space",
+    "nav.ekomekan.sub": "About the project: COP29 in Baku, solar energy and water recirculation",
+    "nav.akvaponika": "Aquaponics",
+    "nav.akvaponika.sub": "Fish + plants, up to 90% water savings",
+    "nav.bioreaktor": "Bioreactor",
+    "nav.bioreaktor.sub": "Microalgae turn CO₂ into oxygen",
+    "nav.monitorinq": "Monitoring systems",
+    "nav.monitorinq.short": "Monitoring",
+    "nav.monitorinq.sub": "Weather and air quality",
+    "nav.bitkiler": "Flora",
+    "nav.bitkiler.sub": "Rare and endemic plants",
+    "nav.tedbirler": "Events",
+    "nav.tedbirler.sub": "Visits and ceremonies",
+
+    "hero.kicker": "BSU campus",
+    "hero.title": "Nature, science and technology in one place",
+    "stat.year.label": "Created for COP29 held in Baku",
+    "stat.area.label": "area",
+    "stat.water.label": "water savings (up to)",
+
+    "footer.copy": "Baku State University · Eco Space",
+    "footer.hint": "Touch a section to learn more",
+
+    "common.back": "Home",
+    "common.gallery": "Gallery",
+    "common.zoom": "Enlarge",
+    "common.prev": "Previous",
+    "common.next": "Next",
+    "common.close": "Close",
+
+    "gal.pavilion": "Aquaponics pavilion",
+    "gal.area": "Eco Space grounds",
+    "gal.areaBio": "Eco Space grounds and the bioreactor",
+    "gal.solar": "Solar panels",
+    "gal.bioreactor": "Microalgae bioreactor",
+    "gal.bioreactorSite": "The bioreactor on the Eco Space grounds",
+    "gal.aqPlants": "Plants growing in the aquaponic system",
+    "gal.opening": "Opening ceremony · 14 November 2024",
+    "gal.aquaponics": "Aquaponics",
+
+    "eko.eyebrow": "About the project",
+    "eko.lead": "Baku State University's <b>\"Eco Space\" (Ekoməkan)</b> project was created in 2024, as part of the events of <b>COP29 held in Baku</b>, to protect the environment and promote green technologies.",
+    "eko.p2": "Covering approximately 1,000 square metres, the space uses solar panels and innovative aquaponic systems that recirculate water.",
+    "eko.fact.year": "Created as part of the COP29 events held in Baku",
+    "eko.fact.area": "total area",
+    "eko.fact.sun.value": "Solar",
+    "eko.fact.sun": "panels for clean energy",
+    "eko.fact.water.value": "Water",
+    "eko.fact.water": "recirculation — aquaponics",
+    "eko.explore": "What's in the space?",
+
+    "aq.eyebrow": "Aquaponics system",
+    "aq.lead": "As one of today's agricultural technologies, the aquaponic system demonstrates under laboratory conditions how high yields can be achieved by recirculating water (using little water).",
+    "aq.fact.water": "water savings (up to)",
+    "aq.fact.chem": "chemical fertilizers",
+    "aq.fact.fish.value": "Carp",
+    "aq.fact.fish": "fish raised in the system",
+    "aq.fact.fast.value": "Fast",
+    "aq.fact.fast": "and high-yield growing",
+    "aq.cycle.title": "Water and nutrient cycle in the aquaponic system",
+    "aq.cycle.center1": "Fish + beneficial microorganisms + plants",
+    "aq.cycle.center2": "= an interconnected living production system",
+    "aq.cycle.step": "Stage",
+    "aq.cycle.next": "Next",
+    "aq.grow.title": "What is grown?",
+    "aq.grow.p": "Aquaponics is a high-yield system that saves up to 90% of water compared with conventional farming and grows plants without chemical fertilizers. Thanks to this ecological method, crops fed by natural fish waste grow faster and resources are used as efficiently as possible.",
+    "crop.lettuce": "Lettuce",
+    "crop.tomato": "Tomato",
+    "crop.greens": "Herbs",
+    "crop.basil": "Basil",
+    "crop.cucumber": "Cucumber",
+    "crop.iceberg": "Iceberg lettuce",
+    "aq.how.title": "How does the system work?",
+    "aq.how.p1": "In this system, fish such as carp are raised, and their natural waste is used for fast, high-yield growing without chemical fertilizers.",
+    "aq.how.p2": "Ammonia coming from the fish tank is converted by beneficial bacteria in the biofilter into nitrates that plants can absorb. After the plants have used the nutrients, the water is returned to the fish tank.",
+    "aq.how.monitored": "Parameters monitored to keep the system stable:",
+    "param.ph": "pH",
+    "param.temp": "Temperature",
+    "param.oxygen": "Dissolved oxygen",
+
+    "bio.eyebrow": "Microalgae bioreactor",
+    "bio.lead": "The microalgae bioreactor installed at Eco Space produces oxygen from carbon dioxide through photosynthesis.",
+    "bio.p2": "The bioreactor makes it possible to observe, under laboratory conditions, how biomass is formed — biomass that can be used for biofuel, animal feed, bio-based products and other purposes.",
+    "bio.process": "Photosynthesis",
+    "bio.in": "Inputs",
+    "bio.light": "Light",
+    "bio.co2": "Carbon dioxide (CO₂)",
+    "bio.nutrients": "Nutrients",
+    "bio.algae": "Microalgae",
+    "bio.photosynthesis": "photosynthesis",
+    "bio.out": "Outputs",
+    "bio.o2": "Oxygen (O₂)",
+    "bio.biomass": "Biomass",
+    "bio.fuel": "Biofuel",
+    "bio.feed": "Animal feed",
+    "bio.product": "Bio-based products",
+    "bio.note": "The growth of microalgae depends on the availability of light, carbon dioxide and nutrients. Monitoring these conditions in the bioreactor shows how biomass grows and how carbon dioxide is absorbed during photosynthesis.",
+
+    "mon.eyebrow": "Digital measurement",
+    "mon.davis.tag": "Digital Weather Station",
+    "mon.davis.p": "Measures wind speed and direction, wind chill and heat index, temperature, humidity, pressure and dew point, and shares the data on a dedicated display and through mobile apps.",
+    "mon.davis.note": "Recording measurements continuously makes it possible to compare how the weather changes during the day. Rainfall and wind data can also be used to assess conditions for the outdoor plants.",
+    "mon.davis.alt": "Davis Vantage Pro2 weather station",
+    "mon.p.windSpeed": "Wind speed",
+    "mon.p.windDir": "Wind direction",
+    "mon.p.chill": "Wind chill / heat index",
+    "mon.p.temp": "Temperature",
+    "mon.p.humidity": "Humidity",
+    "mon.p.pressure": "Pressure",
+    "mon.p.dew": "Dew point",
+    "mon.p.rain": "Rainfall",
+    "mon.aqmesh.tag": "Digital Air Quality Monitoring System",
+    "mon.aqmesh.caption": "AQMesh air quality monitoring",
+    "mon.aqmesh.alt": "AQMesh air quality monitor",
+    "mon.aqmesh.p": "Using various types of sensors, it measures the levels of gases in the atmosphere, including nitrogen dioxide, carbon dioxide, ozone, sulphur dioxide and other pollutants, making it possible to track air pollution in real time.",
+    "mon.aqmesh.note": "Depending on the device configuration, fine particulate matter (PM₂.₅ and PM₁₀) can also be measured. This data helps track how pollution changes over time and prepare clear examples for environmental education.",
+    "gas.no2": "Nitrogen dioxide",
+    "gas.co2": "Carbon dioxide",
+    "gas.o3": "Ozone",
+    "gas.so2": "Sulphur dioxide",
+    "gas.pm25": "Fine particles",
+    "gas.pm10": "Particulate matter",
+
+    "plants.eyebrow": "Eco Space flora",
+    "plants.lead": "Rare and endemic plants donated by the Ministry of Ecology and Natural Resources of the Republic of Azerbaijan have been planted here. Touch a plant to see larger photos.",
+    "plants.family": "Family",
+    "plants.type": "Plant type",
+    "plants.sign": "information sign",
+    "plants.donor.label": "Donated by",
+    "plants.donor.name": "Ministry of Ecology and Natural Resources of the Republic of Azerbaijan",
+    "plants.note": "All plants were planted on 7 November 2024.",
+
+    "ev.eyebrow": "Visits and ceremonies",
+    "ev.all": "All"
+  },
+
+  "cycle": {
+    "fish": {
+      "title": "Fish tank",
+      "short": "Fish feed → ammonia-rich waste",
+      "text": "Fish such as carp are raised in the tank. Their natural waste produces ammonia, which is the system's source of nutrients."
+    },
+    "mech": {
+      "title": "Mechanical filter",
+      "short": "Removal of solid waste",
+      "text": "Water from the tank first passes through the mechanical filter, which separates solid waste from the water."
+    },
+    "bio": {
+      "title": "Biofilter",
+      "short": "NH₃/NH₄⁺ → NO₂⁻ → NO₃⁻",
+      "text": "Beneficial bacteria in the biofilter convert ammonia first into nitrite and then into nitrate, which plants can absorb."
+    },
+    "plant": {
+      "title": "Plant zone",
+      "short": "Plants absorb nitrate and other nutrients",
+      "text": "Plants take up nitrate and other nutrients, which allows fast, high-yield growing without chemical fertilizers."
+    },
+    "sump": {
+      "title": "Sump / Pump",
+      "short": "Cleaned water returns to the tank",
+      "text": "Once the plants have used the nutrients, the cleaned water is pumped back into the fish tank."
+    }
+  },
+
+  "plants": {
+    "ligustrum": {
+      "name": "Japanese privet",
+      "family": "Oleaceae — Olive family",
+      "type": "Evergreen, dense-leaved shrub",
+      "rangeLabel": "Native range",
+      "range": "South-east China, Japan, Korea, the Nansei Islands and Taiwan"
+    },
+    "cercis": {
+      "name": "Judas tree",
+      "family": "Fabaceae — Legume family",
+      "type": "Deciduous shrub or small to medium-sized tree",
+      "rangeLabel": "Native range",
+      "range": "From the Mediterranean basin to Western Asia, from France to Afghanistan"
+    },
+    "danae": {
+      "name": "Alexandrian laurel",
+      "family": "Asparagaceae — Asparagus family",
+      "type": "Evergreen shrub",
+      "rangeLabel": "Native range",
+      "range": "Southern Türkiye, north-western Syria, south-eastern Transcaucasia and northern Iran"
+    },
+    "viburnum": {
+      "name": "Laurustinus",
+      "family": "Viburnaceae",
+      "type": "Evergreen shrub or small tree",
+      "rangeLabel": "Native range",
+      "range": "Mediterranean region"
+    },
+    "buxus": {
+      "name": "Hyrcanian boxwood",
+      "family": "Buxaceae — Boxwood family",
+      "type": "Evergreen, densely branched shrub or small tree",
+      "rangeLabel": "Floristic link",
+      "range": "A boxwood form associated with the Hyrcanian region"
+    }
+  },
+
+  "events": {
+    "2024-11-14": {
+      "title": "Opening ceremony of Eco Space",
+      "text": "The opening ceremony held at Eco Space was attended by Deputy Speakers of the Milli Majlis Ziyafat Asgarov and Musa Gasimli; Milli Majlis committee chairs Anar Isgandarov, Arzu Naghiyev, Sadig Gurbanov and Shahin Ismayilov; deputy committee chairs Fariz Ismayilzade and Jala Aliyeva; Deputy Minister of Agriculture Elchin Zeynalov; ANAS President Academician Isa Habibbayli and Vice-President Academician Irada Huseynova; Head of the Yasamal District Executive Authority Elshad Hasanov; Chairman of the YAP Yasamal district organisation Bakhtiyar Nabiyev; COP29 guests from Serbia, South Korea, Nigeria, Iraq and other countries; executives and staff of \"LU-MUN Holding\", \"Bayramli Group\" and \"Azecolab\"; as well as representatives of various institutions and research organisations, BSU faculty, students and the media."
+    },
+    "2024-11-19": {
+      "title": "Visit of QS representatives",
+      "text": "Representatives of the QS Quacquarelli Symonds agency, Ben Sowter, Leigh Kamolins and Sergey Khristoliubov, visiting BSU's Eco Space."
+    },
+    "2024-12-05": {
+      "title": "Rector of the İzmir Institute of Technology",
+      "text": "BSU Rector Elchin Babayev and Yusuf Baran, Rector of the İzmir Institute of Technology (Türkiye), at BSU's Eco Space."
+    },
+    "2025-09-25": {
+      "title": "Delegation from Hungary",
+      "text": "A delegation led by Hungary's Minister of Culture and Innovation Balázs Hankó visiting Baku State University's (BSU) Eco Space."
+    },
+    "2025-09-29": {
+      "title": "Delegation from the People's Republic of China",
+      "text": "A delegation led by Du Jianfeng, Vice Minister of Education of the People's Republic of China, visiting Baku State University's (BSU) Eco Space."
+    },
+    "2025-12-18": {
+      "title": "\"Agro School\" project",
+      "text": "As part of the \"Agro School\" project, children from the Child Shelter and Reintegration Centre of the \"Azerbaijan Children\" Public Union at an excursion and agro-training held at BSU's Eco Space."
+    },
+    "2026-04-24": {
+      "title": "Delegation from Romania",
+      "text": "A delegation led by Vasile Soare, Ambassador Extraordinary and Plenipotentiary of Romania to Azerbaijan, and Sorin Bocancea, Rector of \"Petre Andrei\" University, visiting Baku State University's (BSU) Eco Space."
+    },
+    "2026-06-23": {
+      "title": "Memorandum with the Forensic Expertise Centre",
+      "text": "Elshan Albandov, Head of the Forensic Expertise Centre of the Ministry of Justice, at BSU's Eco Space during the signing ceremony of a cooperation memorandum between Baku State University (BSU) and the Centre."
+    }
+  }
+}

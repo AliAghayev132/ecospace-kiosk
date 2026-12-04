@@ -1,0 +1,246 @@
+{
+  "months": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
+
+  "ui": {
+    "meta.title": "Ekoməkan - Bakı Dövlət Universiteti",
+    "brand.sub": "Bakı Dövlət Universiteti",
+    "cop.badge": "COP29 · Bakı, Azərbaycan · 2024",
+    "lang.switch": "Dil seçimi",
+
+    "nav.ekomekan": "Ekoməkan",
+    "nav.ekomekan.sub": "Layihə haqqında: Bakıda keçirilən COP29, günəş enerjisi və suyun təkrar dövriyyəsi",
+    "nav.akvaponika": "Akvaponika",
+    "nav.akvaponika.sub": "Balıq + bitki, 90%-ə qədər su qənaəti",
+    "nav.bioreaktor": "Bioreaktor",
+    "nav.bioreaktor.sub": "Mikroyosunlar CO₂-ni oksigenə çevirir",
+    "nav.monitorinq": "Monitorinq sistemləri",
+    "nav.monitorinq.short": "Monitorinq",
+    "nav.monitorinq.sub": "Hava şəraiti və hava keyfiyyəti",
+    "nav.bitkiler": "Bitki örtüyü",
+    "nav.bitkiler.sub": "Nadir və endemik bitkilər",
+    "nav.tedbirler": "Tədbirlər",
+    "nav.tedbirler.sub": "Səfərlər və mərasimlər",
+
+    "hero.kicker": "BDU kampusu",
+    "hero.title": "Təbiət, elm və texnologiya bir məkanda",
+    "stat.year.label": "Bakıda keçirilən COP29 çərçivəsində yaradılıb",
+    "stat.area.label": "ərazi",
+    "stat.water.label": "-ə qədər su qənaəti",
+
+    "footer.copy": "Bakı Dövlət Universiteti · Ekoməkan",
+    "footer.hint": "Ətraflı məlumat üçün bölməyə toxunun",
+
+    "common.back": "Ana səhifə",
+    "common.gallery": "Qalereya",
+    "common.zoom": "Böyüt",
+    "common.prev": "Əvvəlki",
+    "common.next": "Növbəti",
+    "common.close": "Bağla",
+
+    "gal.pavilion": "Akvaponika pavilyonu",
+    "gal.area": "Ekoməkanın ərazisi",
+    "gal.areaBio": "Ekoməkanın ərazisi və bioreaktor",
+    "gal.solar": "Günəş panelləri",
+    "gal.bioreactor": "Mikroyosun bioreaktoru",
+    "gal.bioreactorSite": "Bioreaktor Ekoməkanın ərazisində",
+    "gal.aqPlants": "Akvaponik sistemdə yetişən bitkilər",
+    "gal.opening": "Açılış mərasimi · 14 noyabr 2024",
+    "gal.aquaponics": "Akvaponika",
+
+    "eko.eyebrow": "Layihə haqqında",
+    "eko.lead": "Bakı Dövlət Universitetinin <b>\"Eko Məkan\"</b> layihəsi 2024-cü ildə, <b>Bakıda keçirilən COP29</b> tədbirləri çərçivəsində ətraf mühitin mühafizəsi və yaşıl texnologiyaların təbliği məqsədilə yaradılmışdır.",
+    "eko.p2": "Təqribən 1000 kvadratmetr sahəni əhatə edən bu məkanda günəş panelləri və suyun təkrar dövriyyəsini təmin edən innovativ akvaponik sistemlər tətbiq olunur.",
+    "eko.fact.year": "Bakıda keçirilən COP29 tədbirləri çərçivəsində yaradılıb",
+    "eko.fact.area": "ümumi sahə",
+    "eko.fact.sun.value": "Günəş",
+    "eko.fact.sun": "panelləri ilə təmiz enerji",
+    "eko.fact.water.value": "Su",
+    "eko.fact.water": "təkrar dövriyyə — akvaponika",
+    "eko.explore": "Məkanda nələr var?",
+
+    "aq.eyebrow": "Aquaponics system",
+    "aq.lead": "Akvaponik sistem müasir aqrar texnologiyalardan biri olaraq, suyun təkrar dövriyyəsi üsulu ilə (az su sərf etməklə) yüksək məhsuldarlığa nail olmaq imkanını laboratoriya şəraitində nümayiş etdirir.",
+    "aq.fact.water": "-ə qədər suya qənaət",
+    "aq.fact.chem": "kimyəvi gübrə",
+    "aq.fact.fish.value": "Karp, sazan",
+    "aq.fact.fish": "sistemdə artırılan balıqlar",
+    "aq.fact.fast.value": "Sürətli",
+    "aq.fact.fast": "və yüksək məhsuldar becərmə",
+    "aq.cycle.title": "Akvaponik sistemdə su və qida maddələrinin dövranı",
+    "aq.cycle.center1": "Balıq + faydalı mikroorqanizmlər + bitki",
+    "aq.cycle.center2": "= qarşılıqlı əlaqəli canlı istehsal sistemi",
+    "aq.cycle.step": "Mərhələ",
+    "aq.cycle.next": "Növbəti",
+    "aq.grow.title": "Nə yetişdirilir?",
+    "aq.grow.p": "Akvaponika, ənənəvi əkinçiliklə müqayisədə suya 90%-ə qədər qənaət edən və kimyəvi gübrələrə ehtiyac duymadan bitkiləri yetişdirən yüksək məhsuldarlıqlı bir sistemdir. Bu ekoloji üsul sayəsində təbii balıq tullantıları ilə qidalanan məhsullar həm daha sürətli yetişir, həm də resurslardan maksimum səmərəli istifadə olunur.",
+    "crop.lettuce": "Kahı",
+    "crop.tomato": "Pomidor",
+    "crop.greens": "Göyərti",
+    "crop.basil": "Reyhan",
+    "crop.cucumber": "Xiyar",
+    "crop.iceberg": "Aysberq kahısı",
+    "aq.how.title": "Sistem necə işləyir?",
+    "aq.how.p1": "Bu sistemdə həm karp, sazan kimi balıqlar artırılır, həm də onun təbii tullantıları ilə kimyəvi gübrəsiz, sürətli və yüksək məhsuldarlıqlı becərilmə prosesi həyata keçirilir.",
+    "aq.how.p2": "Balıq çənindən gələn ammonyak biofiltrdəki faydalı bakteriyalar tərəfindən bitkilərin mənimsəyə bildiyi nitratlara çevrilir. Bitkilərin qida maddələrindən istifadə etdiyi su yenidən balıq çəninə qaytarılır.",
+    "aq.how.monitored": "Sistemin sabit işləməsi üçün izlənilən göstəricilər:",
+    "param.ph": "pH",
+    "param.temp": "Temperatur",
+    "param.oxygen": "Həll olmuş oksigen",
+
+    "bio.eyebrow": "Mikroyosun bioreaktoru",
+    "bio.lead": "\"Eko Məkan\"da quraşdırılmış mikroyosun bioreaktoru fotosintez yolu ilə karbon qazından oksigenin alınmasını təmin edir.",
+    "bio.p2": "Bioreaktor bioyanacaq, heyvan yemi, bioloji məhsul və s. kimi müxtəlif məqsədlər üçün istifadə edilə bilən biokütlənin formalaşması prosesinin laboratoriya şəraitində izlənilməsinə şərait yaradır.",
+    "bio.process": "Fotosintez prosesi",
+    "bio.in": "Daxil olur",
+    "bio.light": "İşıq",
+    "bio.co2": "Karbon qazı (CO₂)",
+    "bio.nutrients": "Qida maddələri",
+    "bio.algae": "Mikroyosunlar",
+    "bio.photosynthesis": "fotosintez",
+    "bio.out": "Nəticə",
+    "bio.o2": "Oksigen (O₂)",
+    "bio.biomass": "Biokütlə",
+    "bio.fuel": "Bioyanacaq",
+    "bio.feed": "Heyvan yemi",
+    "bio.product": "Bioloji məhsul",
+    "bio.note": "Mikroyosunların inkişafı işıq, karbon qazı və qida maddələrinin mövcudluğundan asılıdır. Bioreaktorda bu şəraitin izlənilməsi biokütlənin artımını və karbon qazının fotosintez zamanı mənimsənilməsini nümayiş etdirməyə imkan verir.",
+
+    "mon.eyebrow": "Rəqəmsal ölçmə",
+    "mon.davis.tag": "Rəqəmsal Hava Məlumatı Sistemi",
+    "mon.davis.p": "Küləyin sürəti və istiqaməti, külək vasitəsilə havanın soyuma və qızma indeksi, temperatur, rütubətlik, təzyiq və şeh nöqtəsi kimi parametrləri ölçməyə və xüsusi ekranda və mobil tətbiqlər vasitəsilə paylaşmağa imkan verir.",
+    "mon.davis.note": "Ölçülərin ardıcıl qeydə alınması hava şəraitinin gün ərzində necə dəyişdiyini müqayisə etməyə imkan verir. Yağıntı və külək göstəriciləri də açıq məkandakı bitkilər üçün şəraitin qiymətləndirilməsində istifadə oluna bilər.",
+    "mon.davis.alt": "Davis Vantage Pro2 hava stansiyası",
+    "mon.p.windSpeed": "Küləyin sürəti",
+    "mon.p.windDir": "Küləyin istiqaməti",
+    "mon.p.chill": "Soyuma / qızma indeksi",
+    "mon.p.temp": "Temperatur",
+    "mon.p.humidity": "Rütubətlik",
+    "mon.p.pressure": "Təzyiq",
+    "mon.p.dew": "Şeh nöqtəsi",
+    "mon.p.rain": "Yağıntı",
+    "mon.aqmesh.tag": "Hava Keyfiyyətinin Rəqəmsal Monitorinqi Sistemi",
+    "mon.aqmesh.caption": "AQMesh hava keyfiyyəti monitorinqi",
+    "mon.aqmesh.alt": "AQMesh hava keyfiyyəti cihazı",
+    "mon.aqmesh.p": "Müxtəlif tipli sensorlar vasitəsilə atmosferdə müxtəlif qazların, o cümlədən azot dioksidi, karbon dioksidi, ozon, kükürd dioksidi və digər zərərli maddələrin miqdarını təyin edir, atmosferin çirklilik səviyyəsini anında izləməyə imkan verir.",
+    "mon.aqmesh.note": "Cihazın konfiqurasiyasından asılı olaraq havadakı xırda toz hissəcikləri (PM₂,₅ və PM₁₀) də ölçülə bilər. Bu məlumatlar çirklənmənin vaxt üzrə dəyişməsini izləməyə və ekoloji maarifləndirmə üçün əyani nümunələr hazırlamağa kömək edir.",
+    "gas.no2": "Azot dioksidi",
+    "gas.co2": "Karbon dioksidi",
+    "gas.o3": "Ozon",
+    "gas.so2": "Kükürd dioksidi",
+    "gas.pm25": "Xırda toz hissəcikləri",
+    "gas.pm10": "Toz hissəcikləri",
+
+    "plants.eyebrow": "Ekoməkan bitki örtüyü",
+    "plants.lead": "Ərazidə Azərbaycan Respublikası Ekologiya və Təbii Sərvətlər Nazirliyinin təqdim etdiyi nadir və endemik bitkilər əkilib. Bitkiyə toxunaraq şəkilləri böyük ölçüdə baxın.",
+    "plants.family": "Fəsilə",
+    "plants.type": "Bitki tipi",
+    "plants.sign": "məlumat lövhəsi",
+    "plants.donor.label": "Təqdim edən",
+    "plants.donor.name": "Azərbaycan Respublikası Ekologiya və Təbii Sərvətlər Nazirliyi",
+    "plants.note": "Bütün bitkilər 7 noyabr 2024-cü il tarixində əkilib.",
+
+    "ev.eyebrow": "Səfərlər və mərasimlər",
+    "ev.all": "Hamısı"
+  },
+
+  "cycle": {
+    "fish": {
+      "title": "Balıq çəni",
+      "short": "Balıq yemi → ammonyaklı tullantı",
+      "text": "Balıq çənində karp, sazan kimi balıqlar artırılır. Balıqların təbii tullantıları ammonyak əmələ gətirir və bu, sistemin qida mənbəyidir."
+    },
+    "mech": {
+      "title": "Mexaniki filtr",
+      "short": "Bərk tullantıların ayrılması",
+      "text": "Çəndən gələn su əvvəlcə mexaniki filtrdən keçir və bərk tullantılar sudan ayrılır."
+    },
+    "bio": {
+      "title": "Biofiltr",
+      "short": "NH₃/NH₄⁺ → NO₂⁻ → NO₃⁻",
+      "text": "Biofiltrdəki faydalı bakteriyalar ammonyakı əvvəlcə nitritə, sonra bitkilərin mənimsəyə bildiyi nitratlara çevirir."
+    },
+    "plant": {
+      "title": "Bitki zonası",
+      "short": "Bitkilər nitrat və digər qidaları mənimsəyir",
+      "text": "Bitkilər nitrat və digər qida maddələrini mənimsəyir. Beləliklə, kimyəvi gübrəyə ehtiyac olmadan sürətli və yüksək məhsuldar becərmə təmin olunur."
+    },
+    "sump": {
+      "title": "Sump / Nasos",
+      "short": "Təmizlənmiş su çənə qaytarılır",
+      "text": "Bitkilərin qida maddələrindən istifadə etdiyi, təmizlənmiş su nasos vasitəsilə yenidən balıq çəninə qaytarılır."
+    }
+  },
+
+  "plants": {
+    "ligustrum": {
+      "name": "Yapon birgözü",
+      "family": "Oleaceae — Zeytunkimilər",
+      "type": "Həmişəyaşıl, sıx yarpaqlı kol",
+      "rangeLabel": "Növün təbii yayılması",
+      "range": "Cənub-şərqi Çin, Yaponiya, Koreya, Nansei adaları və Tayvan"
+    },
+    "cercis": {
+      "name": "Avropa ərkivanı",
+      "family": "Fabaceae — Paxlalılar",
+      "type": "Yarpağını tökən kol və ya kiçik/orta ölçülü ağac",
+      "rangeLabel": "Təbii yayılma",
+      "range": "Aralıq dənizi hövzəsindən Qərbi Asiyaya, Fransadan Əfqanıstana qədər"
+    },
+    "danae": {
+      "name": "Budaqlı danaya",
+      "family": "Asparagaceae — Qulançarkimilər",
+      "type": "Həmişəyaşıl kol",
+      "rangeLabel": "Təbii yayılma",
+      "range": "Cənubi Türkiyə, Şimal-qərbi Suriya, Cənub-şərqi Zaqafqaziya və Şimali İran"
+    },
+    "viburnum": {
+      "name": "Həmişəyaşıl başınağacı",
+      "family": "Viburnaceae",
+      "type": "Həmişəyaşıl kol və ya kiçik ağac",
+      "rangeLabel": "Təbii yayılma",
+      "range": "Aralıq dənizi regionu"
+    },
+    "buxus": {
+      "name": "Hirkan şümşadı",
+      "family": "Buxaceae — Şümşadkimilər",
+      "type": "Həmişəyaşıl, sıx budaqlanan kol və ya kiçik ağac",
+      "rangeLabel": "Floristik əlaqə",
+      "range": "Hirkan regionu ilə əlaqələndirilən şümşad forması"
+    }
+  },
+
+  "events": {
+    "2024-11-14": {
+      "title": "Ekoməkanın açılış mərasimi",
+      "text": "Eko-məkanda təşkil olunan açılış mərasimində Milli Məclis sədrinin müavinləri Ziyafət Əsgərov və Musa Qasımlı, MM-in komitə sədrləri Anar İsgəndərov, Arzu Nağıyev, Sadiq Qurbanov və Şahin İsmayılov, MM-in komitə sədrlərinin müavinləri Fariz İsmayılzadə və Jalə Əliyeva, kənd təsərrüfatı nazirinin müavini Elçin Zeynalov, AMEA-nın prezidenti akademik İsa Həbibbəyli və vitse-prezidenti akademik İradə Hüseynova, Yasamal Rayon İcra Hakimiyyətinin başçısı Elşad Həsənov, YAP Yasamal rayon təşkilatının sədri Bəxtiyar Nəbiyev, Serbiya, Cənubi Koreya, Nigeriya, İraq və digər ölkələrdən COP29 konfransında iştirak edən qonaqlar, \"LU-MUN Holding\", \"Bayramli Group\", \"Azecolab\" şirkətlərinin rəhbər və əməkdaşları, eləcə də müxtəlif qurumların, elmi-tədqiqat müəssisələrinin nümayəndələri, BDU-nun professor-müəllim heyəti, tələbələri və KİV təmsilçiləri iştirak ediblər."
+    },
+    "2024-11-19": {
+      "title": "QS nümayəndələrinin səfəri",
+      "text": "\"QS Quacquarelli Symonds\" agentliyinin nümayəndələri Ben Sovter, Leigh Kamolins və Sergey Xristoliubov BDU-nun \"Eko məkan\" ərazisini ziyarət edərkən."
+    },
+    "2024-12-05": {
+      "title": "İzmir Yüksək Texnologiyalar İnstitutunun rektoru",
+      "text": "Bakı Dövlət Universitetinin (BDU) rektoru Elçin Babayev və Türkiyənin İzmir Yüksək Texnologiyalar İnstitutunun rektoru Yusuf Baran BDU-nun \"Eko məkan\" ərazisində."
+    },
+    "2025-09-25": {
+      "title": "Macarıstan nümayəndə heyəti",
+      "text": "Macarıstanın mədəniyyət və innovasiya naziri Balaj Hankonun rəhbərlik etdiyi nümayəndə heyəti Bakı Dövlət Universitetinin (BDU) \"Eko məkan\" ərazisini ziyarət edərkən."
+    },
+    "2025-09-29": {
+      "title": "Çin Xalq Respublikası nümayəndə heyəti",
+      "text": "Çin Xalq Respublikasının təhsil nazirinin müavini Du Jianfengin rəhbərlik etdiyi nümayəndə heyəti Bakı Dövlət Universitetinin (BDU) \"Eko məkan\" ərazisini ziyarət edərkən."
+    },
+    "2025-12-18": {
+      "title": "\"Aqro məktəb\" layihəsi",
+      "text": "\"Aqro məktəb\" layihəsi çərçivəsində \"Azərbaycan Uşaqları\" İB-nin Uşaq Sığınacağı Reinteqrasiya Mərkəzindən olan uşaqlar BDU-nun \"Eko məkan\"ında keçirilən ekskursiya və aqro-təlimdə."
+    },
+    "2026-04-24": {
+      "title": "Rumıniya nümayəndə heyəti",
+      "text": "Rumıniya Respublikasının Azərbaycandakı fövqəladə və səlahiyyətli səfiri Vasile Soare və \"Petre Andrei\" Universitetinin rektoru Sorin Bokançanın rəhbərlik etdiyi nümayəndə heyəti Bakı Dövlət Universitetinin (BDU) \"Eko məkan\" ərazisini ziyarət edərkən."
+    },
+    "2026-06-23": {
+      "title": "Məhkəmə Ekspertizası Mərkəzi ilə memorandum",
+      "text": "Bakı Dövlət Universiteti (BDU) ilə Ədliyyə Nazirliyinin Məhkəmə Ekspertizası Mərkəzi arasında əməkdaşlıq memorandumunun imzalanması mərasimi çərçivəsində Mərkəzin rəisi Elşən Əlbəndov BDU-nun \"Eko məkan\"ında."
+    }
+  }
+}

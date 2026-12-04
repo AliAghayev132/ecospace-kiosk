@@ -245,6 +245,47 @@ body {
     color: var(--lime-300);
 }
 
+.cop-pill {
+    white-space: nowrap;
+}
+
+/* ---- AZ / EN dil keçidi (toxunma üçün iri düymələr) ---- */
+.lang-switch {
+    display: flex;
+    padding: 5px;
+    gap: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    flex-shrink: 0;
+}
+
+.lang-btn {
+    min-width: 66px;
+    min-height: 54px;
+    padding: 0 18px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: background .2s, color .2s, transform .15s;
+}
+
+.lang-btn.active {
+    background: linear-gradient(135deg, var(--lime-300), var(--leaf-400));
+    color: var(--forest-900);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.lang-btn:active {
+    transform: scale(0.94);
+}
+
+.page-header .lang-switch {
+    margin-left: 8px;
+}
+
 .clock {
     text-align: right;
 }
@@ -272,12 +313,21 @@ body {
     padding: 2.6vh 3vw;
 }
 
+/* 6 sütunlu şəbəkə: böyük kart tam en, 2-ci sırada 3 kart, 3-cü sırada 2 enli kart */
 .home-nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     grid-template-rows: 1.25fr 1fr 1fr;
     gap: 2vh;
     min-height: 0;
+}
+
+.home-nav .tile {
+    grid-column: span 2;
+}
+
+.home-nav .tile-wide {
+    grid-column: span 3;
 }
 
 .tile {
@@ -372,8 +422,11 @@ body {
 }
 
 /* Böyük "Ekoməkan" kartı */
-.tile-feature {
+.home-nav .tile-feature {
     grid-column: 1 / -1;
+}
+
+.tile-feature {
     flex-direction: row;
     align-items: flex-end;
     justify-content: flex-start;
@@ -1776,17 +1829,23 @@ body {
     line-height: 1.4;
 }
 
-.plant-foot {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px dashed rgba(21, 82, 56, 0.2);
-    font-size: 15px;
-    color: var(--green-600);
+/* Səhifənin sonunda bir dəfə: "Bütün bitkilər ... əkilib" */
+.page-content p.plants-note {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border-radius: var(--radius);
+    background: var(--mint-100);
+    color: var(--forest-700);
     font-weight: 600;
+    font-size: 19px;
 }
 
-.plant-foot i {
-    margin-right: 6px;
+.plants-note i {
+    color: var(--green-500);
+    font-size: 22px;
 }
 
 .plant-donor {
@@ -1815,10 +1874,6 @@ body {
 .plant-donor span {
     font-size: 16px;
     color: rgba(255, 255, 255, 0.8);
-}
-
-.plant-donor .muted {
-    color: var(--lime-200);
 }
 
 /* ====================================
@@ -1958,60 +2013,6 @@ body {
 }
 
 .tl-body p {
-    font-size: 18px !important;
-    color: var(--text-muted) !important;
-}
-
-/* ====================================
-   TƏRƏFDAŞLAR
-   ==================================== */
-
-.partner-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 26px;
-}
-
-.partner-card {
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    padding: 36px;
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    grid-template-rows: auto 1fr;
-    column-gap: 26px;
-    row-gap: 10px;
-    border-top: 5px solid var(--leaf-400);
-    animation: tileIn .6s var(--ease) both;
-}
-
-.partner-card:nth-child(2) { animation-delay: .08s; }
-.partner-card:nth-child(3) { animation-delay: .16s; }
-.partner-card:nth-child(4) { animation-delay: .24s; }
-
-.partner-mark {
-    grid-row: 1 / 3;
-    width: 96px;
-    height: 96px;
-    border-radius: 28px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, var(--green-500), var(--forest-700));
-    color: var(--white);
-    font-size: 40px;
-    box-shadow: 0 8px 20px rgba(29, 114, 71, 0.3);
-}
-
-.partner-card h3 {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--forest-800);
-    line-height: 1.2;
-    align-self: center;
-}
-
-.partner-card p {
     font-size: 18px !important;
     color: var(--text-muted) !important;
 }
@@ -2220,16 +2221,362 @@ body {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .partner-grid {
-        grid-template-columns: 1fr;
-    }
-
     .tl-item {
         grid-template-columns: 1fr;
     }
 
     .page-title h2 {
         font-size: 22px;
+    }
+
+    /* Başlıq iki sıraya bölünür: brend + (COP, dil, saat) */
+    .home-header {
+        flex-wrap: wrap;
+        gap: 14px 20px;
+    }
+
+    .header-meta {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    /* Alt səhifə başlığı: geri + ad + dil, altında bölmə tabları */
+    .page-header {
+        flex-wrap: wrap;
+        gap: 12px 16px;
+    }
+
+    .page-header .lang-switch {
+        margin-left: auto;
+    }
+
+    .sec-tabs {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* ---- Telefon ölçüsü ---- */
+@media (max-width: 700px) {
+    .home-header {
+        padding: 14px 16px;
+    }
+
+    .brand {
+        gap: 12px;
+    }
+
+    .brand-divider,
+    .brand-emblem {
+        display: none;
+    }
+
+    .brand-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand-text h1 {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .header-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .cop-pill {
+        white-space: normal;
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+
+    .clock-time {
+        font-size: 28px;
+    }
+
+    .home-main {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .home-nav {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .home-nav .tile,
+    .home-nav .tile-wide {
+        grid-column: span 1;
+        min-height: 150px;
+        padding: 16px 14px;
+    }
+
+    .home-nav .tile-feature,
+    .home-nav .tile:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .home-main {
+        flex: none;
+        align-content: start;
+    }
+
+    .tile-title {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    .tile-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+        border-radius: 14px;
+    }
+
+    .tile-feature {
+        min-height: 210px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .tile-feature .tile-title {
+        font-size: 28px;
+    }
+
+    .tile-body {
+        max-width: 100%;
+    }
+
+    .tile-go {
+        display: none;
+    }
+
+    /* Slayd-şou: mətn bloku şəklin üstünə daşmasın, hündürlüyü məzmuna görə artsın */
+    .home-hero {
+        min-height: 0;
+    }
+
+    .hero-overlay {
+        position: relative;
+        padding: 230px 18px 20px;
+    }
+
+    .hero-overlay h2 {
+        font-size: 26px;
+        max-width: 100%;
+    }
+
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .stat {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 10px 14px;
+    }
+
+    .stat b {
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .home-footer {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+        padding: 14px 16px;
+    }
+
+    .page-header {
+        padding: 12px 16px;
+    }
+
+    .back-button {
+        padding: 10px 18px;
+        min-height: 50px;
+        font-size: 16px;
+    }
+
+    .page-title {
+        display: none;
+    }
+
+    .lang-btn {
+        min-width: 54px;
+        min-height: 48px;
+        padding: 0 12px;
+        font-size: 17px;
+    }
+
+    .sec-tab {
+        min-width: 64px;
+    }
+
+    .page-content {
+        padding: 24px 16px 60px;
+        gap: 32px;
+    }
+
+    .section-title {
+        font-size: 34px;
+    }
+
+    .lead {
+        font-size: 18px;
+    }
+
+    .page-content p {
+        font-size: 17px;
+    }
+
+    .block-title {
+        font-size: 21px;
+    }
+
+    .fact-grid,
+    .photo-grid,
+    .explore-grid,
+    .photo-pair,
+    .plant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-head-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .year-filter {
+        flex-wrap: wrap;
+    }
+
+    .year-btn {
+        padding: 10px 18px;
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .text-card,
+    .device {
+        padding: 20px;
+    }
+
+    .device-body h3 {
+        font-size: 30px;
+    }
+
+    .gas-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gas b {
+        font-size: 20px;
+    }
+
+    .gas span {
+        font-size: 11px;
+    }
+
+    /* Dövran diaqramı telefonda şaquli siyahıya çevrilir */
+    .cycle {
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .cycle-svg,
+    .cycle-center {
+        display: none;
+    }
+
+    .cycle-node,
+    .cycle-node.active {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        transform: none;
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 12px;
+        padding: 14px 16px 14px 28px;
+    }
+
+    .cycle-node small {
+        display: none;
+    }
+
+    .timeline {
+        padding-left: 30px;
+    }
+
+    .timeline::before {
+        left: 6px;
+    }
+
+    .tl-year {
+        margin-left: -30px;
+    }
+
+    .tl-dot {
+        left: -33px;
+    }
+
+    .tl-item {
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .tl-body h3 {
+        font-size: 21px;
+    }
+
+    .carousel-stage {
+        aspect-ratio: 4 / 3;
+    }
+
+    .carousel-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+
+    .thumb {
+        flex-basis: 96px;
+        height: 64px;
+    }
+
+    .lightbox {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .lb-nav {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    .lb-close {
+        top: 12px;
+        right: 12px;
+        width: 56px;
+        height: 56px;
+    }
+
+    .page-content p.plants-note {
+        font-size: 16px;
     }
 }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="az" data-lang="az">
 
 <head>
     <meta charset="UTF-8">
@@ -12,6 +12,12 @@
     <link rel="stylesheet" href="css/eco.css">
 </head>
 
+<!--
+    Bütün görünən mətnlər i18n/az.json və i18n/en.json fayllarından gəlir
+    (data-i18n / data-i18n-html / data-i18n-attr). Buradakı Azərbaycan mətni
+    yalnız ilkin yüklənmə üçündür; dəyişiklikləri JSON fayllarında edin.
+-->
+
 <body>
     <!-- Dekorativ yarpaq fonu -->
     <div class="leaf-bg" aria-hidden="true"></div>
@@ -20,16 +26,17 @@
     <div id="main-page" class="page active">
         <header class="home-header">
             <div class="brand">
-                <img class="brand-logo" src="static/images/bdu-logo.png" alt="BDU loqosu">
+                <img class="brand-logo" src="static/images/bdu-logo.png" alt="BDU">
                 <span class="brand-divider" aria-hidden="true"></span>
                 <div class="brand-emblem" aria-hidden="true"><i class="fas fa-leaf"></i></div>
                 <div class="brand-text">
                     <h1>EKOMƏKAN</h1>
-                    <p>Bakı Dövlət Universiteti · Yaşıl texnologiyalar məkanı</p>
+                    <p data-i18n="brand.sub">Bakı Dövlət Universiteti</p>
                 </div>
             </div>
             <div class="header-meta">
-                <div class="cop-pill"><i class="fas fa-earth-europe"></i> COP29 · 2024</div>
+                <div class="cop-pill"><i class="fas fa-earth-europe"></i> <span data-i18n="cop.badge">COP29 · Bakı, Azərbaycan · 2024</span></div>
+                <div id="homeLangSwitch"></div>
                 <div class="clock">
                     <div class="clock-time" id="clockTime">--:--</div>
                     <div class="clock-date" id="clockDate"></div>
@@ -39,46 +46,41 @@
 
         <main class="home-main">
             <!-- Sol: naviqasiya -->
-            <nav class="home-nav" aria-label="Bölmələr">
+            <nav class="home-nav" aria-label="Menu">
                 <button class="tile tile-feature" onclick="showPage('ekomekan-page')">
                     <img src="static/images/ekomekan/2.jpg" alt="" class="tile-bg">
                     <span class="tile-shade"></span>
                     <span class="tile-icon"><i class="fas fa-leaf"></i></span>
                     <span class="tile-body">
-                        <span class="tile-title">Ekoməkan</span>
-                        <span class="tile-sub">Layihə haqqında: COP29, günəş enerjisi və suyun təkrar dövriyyəsi</span>
+                        <span class="tile-title" data-i18n="nav.ekomekan">Ekoməkan</span>
+                        <span class="tile-sub" data-i18n="nav.ekomekan.sub">Layihə haqqında: Bakıda keçirilən COP29, günəş enerjisi və suyun təkrar dövriyyəsi</span>
                     </span>
                     <span class="tile-go"><i class="fas fa-arrow-right"></i></span>
                 </button>
                 <button class="tile" onclick="showPage('akvaponika-page')">
                     <span class="tile-icon"><i class="fas fa-fish"></i></span>
-                    <span class="tile-title">Akvaponika</span>
-                    <span class="tile-sub">Balıq + bitki, 90%-ə qədər su qənaəti</span>
+                    <span class="tile-title" data-i18n="nav.akvaponika">Akvaponika</span>
+                    <span class="tile-sub" data-i18n="nav.akvaponika.sub">Balıq + bitki, 90%-ə qədər su qənaəti</span>
                 </button>
                 <button class="tile" onclick="showPage('bioreaktor-page')">
                     <span class="tile-icon"><i class="fas fa-flask"></i></span>
-                    <span class="tile-title">Bioreaktor</span>
-                    <span class="tile-sub">Mikroyosunlar CO₂-ni oksigenə çevirir</span>
+                    <span class="tile-title" data-i18n="nav.bioreaktor">Bioreaktor</span>
+                    <span class="tile-sub" data-i18n="nav.bioreaktor.sub">Mikroyosunlar CO₂-ni oksigenə çevirir</span>
                 </button>
                 <button class="tile" onclick="showPage('monitorinq-page')">
                     <span class="tile-icon"><i class="fas fa-tower-broadcast"></i></span>
-                    <span class="tile-title">Monitorinq sistemləri</span>
-                    <span class="tile-sub">Hava şəraiti və hava keyfiyyəti</span>
+                    <span class="tile-title" data-i18n="nav.monitorinq">Monitorinq sistemləri</span>
+                    <span class="tile-sub" data-i18n="nav.monitorinq.sub">Hava şəraiti və hava keyfiyyəti</span>
                 </button>
-                <button class="tile" onclick="showPage('bitkiler-page')">
+                <button class="tile tile-wide" onclick="showPage('bitkiler-page')">
                     <span class="tile-icon"><i class="fas fa-seedling"></i></span>
-                    <span class="tile-title">Bitki örtüyü</span>
-                    <span class="tile-sub">Nadir və endemik bitkilər</span>
+                    <span class="tile-title" data-i18n="nav.bitkiler">Bitki örtüyü</span>
+                    <span class="tile-sub" data-i18n="nav.bitkiler.sub">Nadir və endemik bitkilər</span>
                 </button>
-                <button class="tile" onclick="showPage('tedbirler-page')">
+                <button class="tile tile-wide" onclick="showPage('tedbirler-page')">
                     <span class="tile-icon"><i class="fas fa-calendar-days"></i></span>
-                    <span class="tile-title">Tədbirlər</span>
-                    <span class="tile-sub">Səfərlər və mərasimlər</span>
-                </button>
-                <button class="tile" onclick="showPage('terefdaslar-page')">
-                    <span class="tile-icon"><i class="fas fa-handshake"></i></span>
-                    <span class="tile-title">Tərəfdaşlar</span>
-                    <span class="tile-sub">Layihəni dəstəkləyənlər</span>
+                    <span class="tile-title" data-i18n="nav.tedbirler">Tədbirlər</span>
+                    <span class="tile-sub" data-i18n="nav.tedbirler.sub">Səfərlər və mərasimlər</span>
                 </button>
             </nav>
 
@@ -86,13 +88,13 @@
             <aside class="home-hero">
                 <div class="hero-slides" id="heroSlides"></div>
                 <div class="hero-overlay">
-                    <span class="hero-kicker"><i class="fas fa-location-dot"></i> BDU kampusu</span>
-                    <h2>Təbiət, elm və texnologiya bir məkanda</h2>
+                    <span class="hero-kicker"><i class="fas fa-location-dot"></i> <span data-i18n="hero.kicker">BDU kampusu</span></span>
+                    <h2 data-i18n="hero.title">Təbiət, elm və texnologiya bir məkanda</h2>
                     <p class="hero-caption" id="heroCaption"></p>
                     <div class="hero-stats">
-                        <div class="stat"><b>2024</b><span>COP29 çərçivəsində yaradılıb</span></div>
-                        <div class="stat"><b>≈1000 m²</b><span>ərazi</span></div>
-                        <div class="stat"><b>90%</b><span>-ə qədər su qənaəti</span></div>
+                        <div class="stat"><b>2024</b><span data-i18n="stat.year.label">Bakıda keçirilən COP29 çərçivəsində yaradılıb</span></div>
+                        <div class="stat"><b>≈1000 m²</b><span data-i18n="stat.area.label">ərazi</span></div>
+                        <div class="stat"><b>90%</b><span data-i18n="stat.water.label">-ə qədər su qənaəti</span></div>
                     </div>
                     <div class="hero-dots" id="heroDots"></div>
                 </div>
@@ -100,8 +102,8 @@
         </main>
 
         <footer class="home-footer">
-            <span>© <span id="footer-year"></span> Bakı Dövlət Universiteti · Ekoməkan</span>
-            <span class="touch-hint"><i class="fas fa-hand-pointer"></i> Ətraflı məlumat üçün bölməyə toxunun</span>
+            <span>© <span id="footer-year"></span> <span data-i18n="footer.copy">Bakı Dövlət Universiteti · Ekoməkan</span></span>
+            <span class="touch-hint"><i class="fas fa-hand-pointer"></i> <span data-i18n="footer.hint">Ətraflı məlumat üçün bölməyə toxunun</span></span>
             <span>Designed and Developed by BDU TETYM</span>
         </footer>
     </div>
@@ -112,34 +114,31 @@
         <div class="page-content">
             <section class="intro-split">
                 <div class="intro-text">
-                    <span class="eyebrow">Layihə haqqında</span>
-                    <h2 class="section-title">Ekoməkan</h2>
-                    <p class="lead">Bakı Dövlət Universitetinin <b>"Eko Məkan"</b> layihəsi 2024-cü ildə, <b>COP29</b>
-                        tədbirləri çərçivəsində ətraf mühitin mühafizəsi və yaşıl texnologiyaların təbliği məqsədilə
-                        yaradılmışdır.</p>
-                    <p>Təqribən 1000 kvadratmetr sahəni əhatə edən bu məkanda günəş panelləri və suyun təkrar
-                        dövriyyəsini təmin edən innovativ akvaponik sistemlər tətbiq olunur.</p>
+                    <span class="eyebrow" data-i18n="eko.eyebrow">Layihə haqqında</span>
+                    <h2 class="section-title" data-i18n="nav.ekomekan">Ekoməkan</h2>
+                    <p class="lead" data-i18n-html="eko.lead"></p>
+                    <p data-i18n="eko.p2"></p>
                 </div>
                 <div class="fact-grid">
-                    <div class="fact"><i class="fas fa-calendar-check"></i><b>2024</b><span>COP29 tədbirləri çərçivəsində yaradılıb</span></div>
-                    <div class="fact"><i class="fas fa-ruler-combined"></i><b>≈1000 m²</b><span>ümumi sahə</span></div>
-                    <div class="fact fact-sun"><i class="fas fa-solar-panel"></i><b>Günəş</b><span>panelləri ilə təmiz enerji</span></div>
-                    <div class="fact fact-water"><i class="fas fa-recycle"></i><b>Su</b><span>təkrar dövriyyə — akvaponika</span></div>
+                    <div class="fact"><i class="fas fa-calendar-check"></i><b>2024</b><span data-i18n="eko.fact.year"></span></div>
+                    <div class="fact"><i class="fas fa-ruler-combined"></i><b>≈1000 m²</b><span data-i18n="eko.fact.area"></span></div>
+                    <div class="fact fact-sun"><i class="fas fa-solar-panel"></i><b data-i18n="eko.fact.sun.value"></b><span data-i18n="eko.fact.sun"></span></div>
+                    <div class="fact fact-water"><i class="fas fa-recycle"></i><b data-i18n="eko.fact.water.value"></b><span data-i18n="eko.fact.water"></span></div>
                 </div>
             </section>
 
             <section>
-                <h3 class="block-title"><i class="fas fa-images"></i> Qalereya</h3>
+                <h3 class="block-title"><i class="fas fa-images"></i> <span data-i18n="common.gallery">Qalereya</span></h3>
                 <div class="photo-grid" data-gallery="ekomekanGallery"></div>
             </section>
 
             <section>
-                <h3 class="block-title"><i class="fas fa-compass"></i> Məkanda nələr var?</h3>
+                <h3 class="block-title"><i class="fas fa-compass"></i> <span data-i18n="eko.explore">Məkanda nələr var?</span></h3>
                 <div class="explore-grid">
-                    <button class="explore" onclick="showPage('akvaponika-page')"><i class="fas fa-fish"></i><span>Akvaponika</span></button>
-                    <button class="explore" onclick="showPage('bioreaktor-page')"><i class="fas fa-flask"></i><span>Bioreaktor</span></button>
-                    <button class="explore" onclick="showPage('monitorinq-page')"><i class="fas fa-tower-broadcast"></i><span>Monitorinq sistemləri</span></button>
-                    <button class="explore" onclick="showPage('bitkiler-page')"><i class="fas fa-seedling"></i><span>Bitki örtüyü</span></button>
+                    <button class="explore" onclick="showPage('akvaponika-page')"><i class="fas fa-fish"></i><span data-i18n="nav.akvaponika"></span></button>
+                    <button class="explore" onclick="showPage('bioreaktor-page')"><i class="fas fa-flask"></i><span data-i18n="nav.bioreaktor"></span></button>
+                    <button class="explore" onclick="showPage('monitorinq-page')"><i class="fas fa-tower-broadcast"></i><span data-i18n="nav.monitorinq"></span></button>
+                    <button class="explore" onclick="showPage('bitkiler-page')"><i class="fas fa-seedling"></i><span data-i18n="nav.bitkiler"></span></button>
                 </div>
             </section>
         </div>
@@ -151,23 +150,21 @@
         <div class="page-content">
             <section class="intro-split">
                 <div class="intro-text">
-                    <span class="eyebrow">Aquaponics system</span>
-                    <h2 class="section-title">Akvaponika</h2>
-                    <p class="lead">Akvaponik sistem müasir aqrar texnologiyalardan biri olaraq, suyun təkrar dövriyyəsi
-                        üsulu ilə (az su sərf etməklə) yüksək məhsuldarlığa nail olmaq imkanını laboratoriya şəraitində
-                        nümayiş etdirir.</p>
+                    <span class="eyebrow" data-i18n="aq.eyebrow">Aquaponics system</span>
+                    <h2 class="section-title" data-i18n="nav.akvaponika">Akvaponika</h2>
+                    <p class="lead" data-i18n="aq.lead"></p>
                 </div>
                 <div class="fact-grid">
-                    <div class="fact fact-water"><i class="fas fa-droplet"></i><b>90%</b><span>-ə qədər suya qənaət</span></div>
-                    <div class="fact"><i class="fas fa-ban"></i><b>0</b><span>kimyəvi gübrə</span></div>
-                    <div class="fact fact-water"><i class="fas fa-fish"></i><b>Karp, sazan</b><span>sistemdə artırılan balıqlar</span></div>
-                    <div class="fact"><i class="fas fa-bolt"></i><b>Sürətli</b><span>və yüksək məhsuldar becərmə</span></div>
+                    <div class="fact fact-water"><i class="fas fa-droplet"></i><b>90%</b><span data-i18n="aq.fact.water"></span></div>
+                    <div class="fact"><i class="fas fa-ban"></i><b>0</b><span data-i18n="aq.fact.chem"></span></div>
+                    <div class="fact fact-water"><i class="fas fa-fish"></i><b data-i18n="aq.fact.fish.value"></b><span data-i18n="aq.fact.fish"></span></div>
+                    <div class="fact"><i class="fas fa-bolt"></i><b data-i18n="aq.fact.fast.value"></b><span data-i18n="aq.fact.fast"></span></div>
                 </div>
             </section>
 
             <!-- Dövran diaqramı -->
             <section class="cycle-section">
-                <h3 class="block-title"><i class="fas fa-arrows-rotate"></i> Akvaponik sistemdə su və qida maddələrinin dövranı</h3>
+                <h3 class="block-title"><i class="fas fa-arrows-rotate"></i> <span data-i18n="aq.cycle.title"></span></h3>
                 <div class="cycle-wrap">
                     <div class="cycle" id="aquaCycle">
                         <svg viewBox="0 0 1000 560" class="cycle-svg" aria-hidden="true">
@@ -191,8 +188,8 @@
                         </svg>
                         <div class="cycle-center">
                             <i class="fas fa-recycle"></i>
-                            <span>Balıq + faydalı mikroorqanizmlər + bitki</span>
-                            <b>= qarşılıqlı əlaqəli canlı istehsal sistemi</b>
+                            <span data-i18n="aq.cycle.center1"></span>
+                            <b data-i18n="aq.cycle.center2"></b>
                         </div>
                         <!-- Düyünlər JS ilə əlavə olunur -->
                     </div>
@@ -202,38 +199,32 @@
 
             <section class="two-col">
                 <div class="card text-card">
-                    <h3 class="block-title"><i class="fas fa-seedling"></i> Nə yetişdirilir?</h3>
-                    <p>Akvaponika, ənənəvi əkinçiliklə müqayisədə suya 90%-ə qədər qənaət edən və kimyəvi gübrələrə
-                        ehtiyac duymadan bitkiləri yetişdirən yüksək məhsuldarlıqlı bir sistemdir. Bu ekoloji üsul
-                        sayəsində təbii balıq tullantıları ilə qidalanan məhsullar həm daha sürətli yetişir, həm də
-                        resurslardan maksimum səmərəli istifadə olunur.</p>
+                    <h3 class="block-title"><i class="fas fa-seedling"></i> <span data-i18n="aq.grow.title"></span></h3>
+                    <p data-i18n="aq.grow.p"></p>
                     <div class="chips">
-                        <span class="chip"><i class="fas fa-leaf"></i> Kahı</span>
-                        <span class="chip"><i class="fas fa-apple-whole"></i> Pomidor</span>
-                        <span class="chip"><i class="fas fa-leaf"></i> Göyərti</span>
-                        <span class="chip"><i class="fas fa-spa"></i> Reyhan</span>
-                        <span class="chip"><i class="fas fa-carrot"></i> Xiyar</span>
-                        <span class="chip"><i class="fas fa-leaf"></i> Aysberq kahısı</span>
+                        <span class="chip"><i class="fas fa-leaf"></i> <span data-i18n="crop.lettuce"></span></span>
+                        <span class="chip"><i class="fas fa-apple-whole"></i> <span data-i18n="crop.tomato"></span></span>
+                        <span class="chip"><i class="fas fa-leaf"></i> <span data-i18n="crop.greens"></span></span>
+                        <span class="chip"><i class="fas fa-spa"></i> <span data-i18n="crop.basil"></span></span>
+                        <span class="chip"><i class="fas fa-carrot"></i> <span data-i18n="crop.cucumber"></span></span>
+                        <span class="chip"><i class="fas fa-leaf"></i> <span data-i18n="crop.iceberg"></span></span>
                     </div>
                 </div>
                 <div class="card text-card">
-                    <h3 class="block-title"><i class="fas fa-gauge-high"></i> Sistem necə işləyir?</h3>
-                    <p>Bu sistemdə həm karp, sazan kimi balıqlar artırılır, həm də onun təbii tullantıları ilə kimyəvi
-                        gübrəsiz, sürətli və yüksək məhsuldarlıqlı becərilmə prosesi həyata keçirilir.</p>
-                    <p>Balıq çənindən gələn ammonyak biofiltrdəki faydalı bakteriyalar tərəfindən bitkilərin mənimsəyə
-                        bildiyi nitratlara çevrilir. Bitkilərin qida maddələrindən istifadə etdiyi su yenidən balıq
-                        çəninə qaytarılır.</p>
-                    <p class="muted">Sistemin sabit işləməsi üçün izlənilən göstəricilər:</p>
+                    <h3 class="block-title"><i class="fas fa-gauge-high"></i> <span data-i18n="aq.how.title"></span></h3>
+                    <p data-i18n="aq.how.p1"></p>
+                    <p data-i18n="aq.how.p2"></p>
+                    <p class="muted" data-i18n="aq.how.monitored"></p>
                     <div class="chips">
-                        <span class="chip chip-water"><i class="fas fa-vial"></i> pH</span>
-                        <span class="chip chip-water"><i class="fas fa-temperature-half"></i> Temperatur</span>
-                        <span class="chip chip-water"><i class="fas fa-water"></i> Həll olmuş oksigen</span>
+                        <span class="chip chip-water"><i class="fas fa-vial"></i> <span data-i18n="param.ph"></span></span>
+                        <span class="chip chip-water"><i class="fas fa-temperature-half"></i> <span data-i18n="param.temp"></span></span>
+                        <span class="chip chip-water"><i class="fas fa-water"></i> <span data-i18n="param.oxygen"></span></span>
                     </div>
                 </div>
             </section>
 
             <section>
-                <h3 class="block-title"><i class="fas fa-images"></i> Qalereya</h3>
+                <h3 class="block-title"><i class="fas fa-images"></i> <span data-i18n="common.gallery"></span></h3>
                 <div class="carousel" data-carousel="akvaponikaGallery"></div>
             </section>
         </div>
@@ -245,25 +236,22 @@
         <div class="page-content">
             <section class="intro-split">
                 <div class="intro-text">
-                    <span class="eyebrow">Mikroyosun bioreaktoru</span>
-                    <h2 class="section-title">Bioreaktor</h2>
-                    <p class="lead">"Eko Məkan"da quraşdırılmış mikroyosun bioreaktoru fotosintez yolu ilə karbon
-                        qazından oksigenin alınmasını təmin edir.</p>
-                    <p>Bioreaktor bioyanacaq, heyvan yemi, bioloji məhsul və s. kimi müxtəlif məqsədlər üçün istifadə
-                        edilə bilən biokütlənin formalaşması prosesinin laboratoriya şəraitində izlənilməsinə şərait
-                        yaradır.</p>
+                    <span class="eyebrow" data-i18n="bio.eyebrow"></span>
+                    <h2 class="section-title" data-i18n="nav.bioreaktor">Bioreaktor</h2>
+                    <p class="lead" data-i18n="bio.lead"></p>
+                    <p data-i18n="bio.p2"></p>
                 </div>
                 <div class="photo-pair" data-gallery="bioGallery"></div>
             </section>
 
             <section>
-                <h3 class="block-title"><i class="fas fa-sun"></i> Fotosintez prosesi</h3>
+                <h3 class="block-title"><i class="fas fa-sun"></i> <span data-i18n="bio.process"></span></h3>
                 <div class="bio-flow">
                     <div class="bio-col">
-                        <span class="bio-col-title">Daxil olur</span>
-                        <div class="bio-item bio-sun"><i class="fas fa-sun"></i> İşıq</div>
-                        <div class="bio-item bio-co2"><i class="fas fa-smog"></i> Karbon qazı (CO₂)</div>
-                        <div class="bio-item"><i class="fas fa-bottle-droplet"></i> Qida maddələri</div>
+                        <span class="bio-col-title" data-i18n="bio.in"></span>
+                        <div class="bio-item bio-sun"><i class="fas fa-sun"></i> <span data-i18n="bio.light"></span></div>
+                        <div class="bio-item bio-co2"><i class="fas fa-smog"></i> <span data-i18n="bio.co2"></span></div>
+                        <div class="bio-item"><i class="fas fa-bottle-droplet"></i> <span data-i18n="bio.nutrients"></span></div>
                     </div>
                     <div class="bio-arrow"><i class="fas fa-chevron-right"></i></div>
                     <div class="bio-reactor">
@@ -275,26 +263,24 @@
                             <span class="bubble" style="--x:78%;--d:5.6s;--s:11px;--delay:-0.7s"></span>
                             <span class="bubble" style="--x:54%;--d:4.4s;--s:8px;--delay:-2.8s"></span>
                         </div>
-                        <b>Mikroyosunlar</b>
-                        <span>fotosintez</span>
+                        <b data-i18n="bio.algae"></b>
+                        <span data-i18n="bio.photosynthesis"></span>
                     </div>
                     <div class="bio-arrow"><i class="fas fa-chevron-right"></i></div>
                     <div class="bio-col">
-                        <span class="bio-col-title">Nəticə</span>
-                        <div class="bio-item bio-o2"><i class="fas fa-lungs"></i> Oksigen (O₂)</div>
-                        <div class="bio-item bio-mass"><i class="fas fa-seedling"></i> Biokütlə</div>
+                        <span class="bio-col-title" data-i18n="bio.out"></span>
+                        <div class="bio-item bio-o2"><i class="fas fa-lungs"></i> <span data-i18n="bio.o2"></span></div>
+                        <div class="bio-item bio-mass"><i class="fas fa-seedling"></i> <span data-i18n="bio.biomass"></span></div>
                         <div class="bio-uses">
-                            <span class="chip"><i class="fas fa-gas-pump"></i> Bioyanacaq</span>
-                            <span class="chip"><i class="fas fa-cow"></i> Heyvan yemi</span>
-                            <span class="chip"><i class="fas fa-leaf"></i> Bioloji məhsul</span>
+                            <span class="chip"><i class="fas fa-gas-pump"></i> <span data-i18n="bio.fuel"></span></span>
+                            <span class="chip"><i class="fas fa-cow"></i> <span data-i18n="bio.feed"></span></span>
+                            <span class="chip"><i class="fas fa-leaf"></i> <span data-i18n="bio.product"></span></span>
                         </div>
                     </div>
                 </div>
                 <div class="card text-card note-card">
                     <i class="fas fa-circle-info"></i>
-                    <p>Mikroyosunların inkişafı işıq, karbon qazı və qida maddələrinin mövcudluğundan asılıdır.
-                        Bioreaktorda bu şəraitin izlənilməsi biokütlənin artımını və karbon qazının fotosintez zamanı
-                        mənimsənilməsini nümayiş etdirməyə imkan verir.</p>
+                    <p data-i18n="bio.note"></p>
                 </div>
             </section>
         </div>
@@ -305,59 +291,51 @@
         <div class="page-header"></div>
         <div class="page-content">
             <div class="section-head">
-                <span class="eyebrow">Rəqəmsal ölçmə</span>
-                <h2 class="section-title">Monitorinq sistemləri</h2>
+                <span class="eyebrow" data-i18n="mon.eyebrow"></span>
+                <h2 class="section-title" data-i18n="nav.monitorinq">Monitorinq sistemləri</h2>
             </div>
 
             <section class="device">
                 <button class="device-photo" data-lightbox-src="static/images/monitorinq/davis.jpg" data-caption="Davis Vantage Pro2">
-                    <img src="static/images/monitorinq/davis.jpg" alt="Davis Vantage Pro2 hava stansiyası" loading="lazy">
+                    <img src="static/images/monitorinq/davis.jpg" data-i18n-attr="alt:mon.davis.alt" alt="" loading="lazy">
                     <span class="zoom-hint"><i class="fas fa-expand"></i></span>
                 </button>
                 <div class="device-body">
-                    <span class="device-tag"><i class="fas fa-cloud-sun"></i> Rəqəmsal Hava Məlumatı Sistemi</span>
+                    <span class="device-tag"><i class="fas fa-cloud-sun"></i> <span data-i18n="mon.davis.tag"></span></span>
                     <h3>Davis Vantage Pro2</h3>
-                    <p>Küləyin sürəti və istiqaməti, külək vasitəsilə havanın soyuma və qızma indeksi, temperatur,
-                        rütubətlik, təzyiq və şeh nöqtəsi kimi parametrləri ölçməyə və xüsusi ekranda və mobil tətbiqlər
-                        vasitəsilə paylaşmağa imkan verir.</p>
+                    <p data-i18n="mon.davis.p"></p>
                     <div class="param-grid">
-                        <div class="param"><i class="fas fa-wind"></i><span>Küləyin sürəti</span></div>
-                        <div class="param"><i class="fas fa-compass"></i><span>Küləyin istiqaməti</span></div>
-                        <div class="param"><i class="fas fa-temperature-arrow-down"></i><span>Soyuma / qızma indeksi</span></div>
-                        <div class="param"><i class="fas fa-temperature-half"></i><span>Temperatur</span></div>
-                        <div class="param"><i class="fas fa-droplet"></i><span>Rütubətlik</span></div>
-                        <div class="param"><i class="fas fa-gauge-high"></i><span>Təzyiq</span></div>
-                        <div class="param"><i class="fas fa-water"></i><span>Şeh nöqtəsi</span></div>
-                        <div class="param"><i class="fas fa-cloud-rain"></i><span>Yağıntı</span></div>
+                        <div class="param"><i class="fas fa-wind"></i><span data-i18n="mon.p.windSpeed"></span></div>
+                        <div class="param"><i class="fas fa-compass"></i><span data-i18n="mon.p.windDir"></span></div>
+                        <div class="param"><i class="fas fa-temperature-arrow-down"></i><span data-i18n="mon.p.chill"></span></div>
+                        <div class="param"><i class="fas fa-temperature-half"></i><span data-i18n="mon.p.temp"></span></div>
+                        <div class="param"><i class="fas fa-droplet"></i><span data-i18n="mon.p.humidity"></span></div>
+                        <div class="param"><i class="fas fa-gauge-high"></i><span data-i18n="mon.p.pressure"></span></div>
+                        <div class="param"><i class="fas fa-water"></i><span data-i18n="mon.p.dew"></span></div>
+                        <div class="param"><i class="fas fa-cloud-rain"></i><span data-i18n="mon.p.rain"></span></div>
                     </div>
-                    <p class="muted">Ölçülərin ardıcıl qeydə alınması hava şəraitinin gün ərzində necə dəyişdiyini
-                        müqayisə etməyə imkan verir. Yağıntı və külək göstəriciləri də açıq məkandakı bitkilər üçün
-                        şəraitin qiymətləndirilməsində istifadə oluna bilər.</p>
+                    <p class="muted" data-i18n="mon.davis.note"></p>
                 </div>
             </section>
 
             <section class="device device-reverse">
-                <button class="device-photo" data-lightbox-src="static/images/monitorinq/aqmesh.jpg" data-caption="AQMesh hava keyfiyyəti monitorinqi">
-                    <img src="static/images/monitorinq/aqmesh.jpg" alt="AQMesh hava keyfiyyəti cihazı" loading="lazy">
+                <button class="device-photo" data-lightbox-src="static/images/monitorinq/aqmesh.jpg" data-cap="mon.aqmesh.caption">
+                    <img src="static/images/monitorinq/aqmesh.jpg" data-i18n-attr="alt:mon.aqmesh.alt" alt="" loading="lazy">
                     <span class="zoom-hint"><i class="fas fa-expand"></i></span>
                 </button>
                 <div class="device-body">
-                    <span class="device-tag"><i class="fas fa-smog"></i> Hava Keyfiyyətinin Rəqəmsal Monitorinqi Sistemi</span>
+                    <span class="device-tag"><i class="fas fa-smog"></i> <span data-i18n="mon.aqmesh.tag"></span></span>
                     <h3>AQMesh</h3>
-                    <p>Müxtəlif tipli sensorlar vasitəsilə atmosferdə müxtəlif qazların, o cümlədən azot dioksidi,
-                        karbon dioksidi, ozon, kükürd dioksidi və digər zərərli maddələrin miqdarını təyin edir,
-                        atmosferin çirklilik səviyyəsini anında izləməyə imkan verir.</p>
+                    <p data-i18n="mon.aqmesh.p"></p>
                     <div class="gas-grid">
-                        <div class="gas"><b>NO₂</b><span>Azot dioksidi</span></div>
-                        <div class="gas"><b>CO₂</b><span>Karbon dioksidi</span></div>
-                        <div class="gas"><b>O₃</b><span>Ozon</span></div>
-                        <div class="gas"><b>SO₂</b><span>Kükürd dioksidi</span></div>
-                        <div class="gas gas-pm"><b>PM₂,₅</b><span>Xırda toz hissəcikləri</span></div>
-                        <div class="gas gas-pm"><b>PM₁₀</b><span>Toz hissəcikləri</span></div>
+                        <div class="gas"><b>NO₂</b><span data-i18n="gas.no2"></span></div>
+                        <div class="gas"><b>CO₂</b><span data-i18n="gas.co2"></span></div>
+                        <div class="gas"><b>O₃</b><span data-i18n="gas.o3"></span></div>
+                        <div class="gas"><b>SO₂</b><span data-i18n="gas.so2"></span></div>
+                        <div class="gas gas-pm"><b>PM₂,₅</b><span data-i18n="gas.pm25"></span></div>
+                        <div class="gas gas-pm"><b>PM₁₀</b><span data-i18n="gas.pm10"></span></div>
                     </div>
-                    <p class="muted">Cihazın konfiqurasiyasından asılı olaraq havadakı xırda toz hissəcikləri
-                        (PM₂,₅ və PM₁₀) də ölçülə bilər. Bu məlumatlar çirklənmənin vaxt üzrə dəyişməsini izləməyə və
-                        ekoloji maarifləndirmə üçün əyani nümunələr hazırlamağa kömək edir.</p>
+                    <p class="muted" data-i18n="mon.aqmesh.note"></p>
                 </div>
             </section>
         </div>
@@ -368,12 +346,12 @@
         <div class="page-header"></div>
         <div class="page-content">
             <div class="section-head">
-                <span class="eyebrow">Ekoməkan bitki örtüyü</span>
-                <h2 class="section-title">Bitki örtüyü</h2>
-                <p class="lead">Ərazidə Azərbaycan Respublikası Ekologiya və Təbii Sərvətlər Nazirliyinin təqdim etdiyi
-                    nadir və endemik bitkilər əkilib. Bitkiyə toxunaraq şəkilləri böyük ölçüdə baxın.</p>
+                <span class="eyebrow" data-i18n="plants.eyebrow"></span>
+                <h2 class="section-title" data-i18n="nav.bitkiler">Bitki örtüyü</h2>
+                <p class="lead" data-i18n="plants.lead"></p>
             </div>
             <div class="plant-grid" id="plantGrid"></div>
+            <p class="plants-note"><i class="fas fa-calendar-check"></i> <span data-i18n="plants.note">Bütün bitkilər 7 noyabr 2024-cü il tarixində əkilib.</span></p>
         </div>
     </div>
 
@@ -383,8 +361,8 @@
         <div class="page-content">
             <div class="section-head section-head-row">
                 <div>
-                    <span class="eyebrow">Səfərlər və mərasimlər</span>
-                    <h2 class="section-title">Tədbirlər</h2>
+                    <span class="eyebrow" data-i18n="ev.eyebrow"></span>
+                    <h2 class="section-title" data-i18n="nav.tedbirler">Tədbirlər</h2>
                 </div>
                 <div class="year-filter" id="yearFilter"></div>
             </div>
@@ -392,30 +370,18 @@
         </div>
     </div>
 
-    <!-- ============ 7. TƏRƏFDAŞLAR ============ -->
-    <div id="terefdaslar-page" class="page" data-section="terefdaslar">
-        <div class="page-header"></div>
-        <div class="page-content">
-            <div class="section-head">
-                <span class="eyebrow">Birgə əməkdaşlıq</span>
-                <h2 class="section-title">Tərəfdaşlar</h2>
-                <p class="lead">"Ekoməkan" universitet, dövlət qurumları və özəl sektorun birgə səyi ilə ərsəyə gəlib.</p>
-            </div>
-            <div class="partner-grid" id="partnerGrid"></div>
-        </div>
-    </div>
-
     <!-- ============ LIGHTBOX ============ -->
     <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button class="lb-close" id="lbClose" aria-label="Bağla"><i class="fas fa-xmark"></i></button>
-        <button class="lb-nav lb-prev" id="lbPrev" aria-label="Əvvəlki"><i class="fas fa-chevron-left"></i></button>
+        <button class="lb-close" id="lbClose" data-i18n-attr="aria-label:common.close"><i class="fas fa-xmark"></i></button>
+        <button class="lb-nav lb-prev" id="lbPrev" data-i18n-attr="aria-label:common.prev"><i class="fas fa-chevron-left"></i></button>
         <figure class="lb-figure">
             <img id="lbImg" alt="">
             <figcaption><span id="lbCaption"></span><span class="lb-count" id="lbCount"></span></figcaption>
         </figure>
-        <button class="lb-nav lb-next" id="lbNext" aria-label="Növbəti"><i class="fas fa-chevron-right"></i></button>
+        <button class="lb-nav lb-next" id="lbNext" data-i18n-attr="aria-label:common.next"><i class="fas fa-chevron-right"></i></button>
     </div>
 
+    <script src="js/i18n.js"></script>
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
     <script src="js/kiosk-security.js"></script>
