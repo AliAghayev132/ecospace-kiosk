@@ -10,6 +10,165 @@
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/fontawesome.min.css">
     <link rel="stylesheet" href="css/eco.css">
+
+    <!--
+        Yükləmə yoxlayıcısı (watchdog): internet zəif olanda şəkil, mətn və ya skript
+        yarımçıq qalırsa, özünü bərpa edir. Başqa fayllardan asılı olmasın deyə
+        burada, səhifənin içindədir.
+          - hər 10 saniyədən bir yoxlayır;
+          - internet yoxdursa gözləyir (refresh atmır);
+          - yalnız şəkil xarabdırsa, əvvəlcə həmin şəkli yenidən yükləyir;
+          - əsas hissələr (stil, mətnlər, skriptlər) yoxdursa, səhifəni yeniləyir;
+          - istifadəçi toxunarkən refresh atmır, dalbadal refresh-in qarşısını alır.
+    -->
+    <script>
+        (function () {
+            'use strict';
+            var CHECK_EVERY = 10000;        // 10 saniyə
+            var QUIET_BEFORE_RELOAD = 15000; // son toxunuşdan sonra gözləmə
+            var IMG_RETRIES = 2;            // şəkil başına təkrar cəhd
+            var MAX_RELOADS = 3;            // ...bu qədər refresh-dən sonra
+            var RELOAD_WINDOW = 5 * 60000;  // ...5 dəqiqə ərzində → yavaşla
+            var BACKOFF = 60000;            // yavaşlanmış rejimdə ən azı 1 dəq. ara
+
+            var lastTouch = 0;
+            var startedAt = Date.now();
+            var imgTries = {};
+            var bgProbe = {};
+
+            ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (e) {
+                document.addEventListener(e, function () { lastTouch = Date.now(); }, { passive: true, capture: true });
+            });
+
+            function readReloads() {
+                try { return JSON.parse(sessionStorage.getItem('eco.reloads') || '[]'); } catch (e) { return []; }
+            }
+
+            function cacheBust(url) {
+                var clean = url.replace(/([?&])r=\d+(&|$)/, '$1').replace(/[?&]$/, '');
+                return clean + (clean.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now();
+            }
+
+            // İnternet/server əlçatandırmı? (keşsiz kiçik sorğu)
+            function isOnline() {
+                if (navigator.onLine === false) return Promise.resolve(false);
+                try {
+                    var ctrl = window.AbortController ? new AbortController() : null;
+                    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
+                    return fetch('i18n/az.json?ping=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+                        .then(function (r) { clearTimeout(t); return r.ok; })
+                        .catch(function () { clearTimeout(t); return false; });
+                } catch (e) {
+                    return Promise.resolve(false);
+                }
+            }
+
+            // Əsas hissələr yerindədirmi? Problem siyahısını qaytarır.
+            function coreProblems() {
+                var p = [];
+                var css = getComputedStyle(document.documentElement).getPropertyValue('--forest-900');
+                if (!css || !css.trim()) p.push('css');
+                var scripts = ['I18N', 'ECO_DATA', 'showPage', 'ecoLightbox'];
+                scripts.forEach(function (n) { if (!window[n]) p.push('js:' + n); });
+                // Səhifə açıldıqdan 8 saniyə sonra mətnlər və dinamik bölmələr hazır olmalıdır
+                if (Date.now() - startedAt > 8000) {
+                    if (!window.I18N || window.I18N.loaded !== true) p.push('i18n');
+                    var grid = document.getElementById('plantGrid');
+                    if (grid && !grid.children.length) p.push('plants');
+                    if (!document.querySelector('#aquaCycle .cycle-node')) p.push('cycle');
+                    if (!document.querySelector('#heroSlides .hero-slide')) p.push('hero');
+                }
+                return p;
+            }
+
+            // Xarab şəkilləri tapır və yenidən yükləməyə çalışır. Ümidsiz şəkil sayını qaytarır.
+            function fixImages() {
+                var hopeless = 0;
+                var imgs = document.querySelectorAll('img');
+                for (var i = 0; i < imgs.length; i++) {
+                    var img = imgs[i];
+                    var src = img.getAttribute('src');
+                    // Yüklənməyə cəhd edilib, amma ölçüsü 0-dırsa → xarabdır (lazy, hələ görünməyənlərə toxunmur)
+                    if (!src || !img.complete || img.naturalWidth > 0) continue;
+                    var key = src.replace(/[?&]r=\d+/, '');
+                    imgTries[key] = (imgTries[key] || 0) + 1;
+                    if (imgTries[key] <= IMG_RETRIES) img.src = cacheBust(src);
+                    else hopeless++;
+                }
+                // Slayd-şou fon şəkilləri (background-image)
+                var bgs = document.querySelectorAll('.hero-slide');
+                for (var j = 0; j < bgs.length; j++) {
+                    var m = /url\(["']?([^"')]+)["']?\)/.exec(bgs[j].style.backgroundImage || '');
+                    if (!m) continue;
+                    var url = m[1], k = url.replace(/[?&]r=\d+/, '');
+                    var probe = bgProbe[k];
+                    if (!probe) {
+                        probe = bgProbe[k] = { ok: null };
+                        var im = new Image();
+                        im.onload = (function (pr) { return function () { pr.ok = true; }; })(probe);
+                        im.onerror = (function (pr) { return function () { pr.ok = false; }; })(probe);
+                        im.src = url;
+                    } else if (probe.ok === false) {
+                        imgTries[k] = (imgTries[k] || 0) + 1;
+                        if (imgTries[k] <= IMG_RETRIES) {
+                            var fresh = cacheBust(url);
+                            bgs[j].style.backgroundImage = "url('" + fresh + "')";
+                            delete bgProbe[k];
+                        } else hopeless++;
+                    }
+                }
+                return hopeless;
+            }
+
+            function reload(reason) {
+                var now = Date.now();
+                var list = readReloads().filter(function (t) { return now - t < RELOAD_WINDOW; });
+                if (list.length >= MAX_RELOADS && now - list[list.length - 1] < BACKOFF) {
+                    console.warn('[watchdog] çox refresh, gözlənilir:', reason);
+                    return;
+                }
+                list.push(now);
+                try { sessionStorage.setItem('eco.reloads', JSON.stringify(list)); } catch (e) { /* yox */ }
+                console.warn('[watchdog] səhifə yenidən yüklənir:', reason);
+                location.reload();
+            }
+
+            var busy = false;
+            function check() {
+                if (busy) return;
+                var problems, hopelessImgs;
+                try {
+                    problems = coreProblems();
+                    hopelessImgs = fixImages();
+                } catch (e) {
+                    // Yoxlamanın özü xəta verdisə, səhifə ciddi xarabdır
+                    problems = ['check-error'];
+                    hopelessImgs = 0;
+                }
+                if (!problems.length && !hopelessImgs) return;
+
+                busy = true;
+                isOnline().then(function (online) {
+                    if (!online) return; // internet yoxdur: gözlə, refresh faydasızdır
+                    if (Date.now() - lastTouch < QUIET_BEFORE_RELOAD) return; // istifadəçi işləyir
+                    if (problems.length) reload(problems.join(','));
+                    else if (hopelessImgs) reload('images:' + hopelessImgs);
+                }).catch(function () { /* növbəti yoxlamada təkrar */ }).then(function () {
+                    busy = false; // nə olursa olsun yoxlayıcı ilişib qalmasın
+                });
+            }
+
+            setInterval(check, CHECK_EVERY);
+            // İnternet qayıdan kimi dərhal yoxla
+            window.addEventListener('online', function () { setTimeout(check, 1500); });
+            // Uğurlu açılışdan bir müddət sonra refresh sayğacını sıfırla
+            setTimeout(function () {
+                if (!coreProblems().length) { try { sessionStorage.removeItem('eco.reloads'); } catch (e) { /* yox */ } }
+            }, 60000);
+
+            window.ecoWatchdog = { check: check, coreProblems: coreProblems };
+        })();
+    </script>
 </head>
 
 <!--

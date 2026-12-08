@@ -138,9 +138,11 @@
             })
             .then(json => { dicts[l] = json; })
     )).then(() => {
+        I18N.loaded = true; // index.html-dəki yoxlayıcı (watchdog) bunu izləyir
         applyStatic();
     }).catch(err => {
-        // file:// ilə açılanda fetch işləmir: sayt HTTP server üzərindən açılmalıdır
+        // İnternet kəsilibsə və ya file:// ilə açılıbsa. Yoxlayıcı səhifəni sonra yenidən yükləyəcək.
+        I18N.loaded = false;
         console.error('Tərcümələr yüklənmədi:', err);
     });
 
